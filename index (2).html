@@ -1,0 +1,3245 @@
+<!doctype html>
+<html lang="id" data-hatch-color-scheme="light" data-hatch-accent="blue" data-hatch-view="app" class=" js-ok"><head><script data-hatch-cvm-opaque-url-compat="" nonce="">(function(){var WINDOW=window;var HREF=WINDOW.location&&WINDOW.location.href;if(typeof HREF!=="string"||HREF.indexOf("blob:null/")!==0)return;var NATIVE_URL=WINDOW.URL;var NATIVE_REFLECT=WINDOW.Reflect;var SYNTHETIC_ORIGIN="https://hatch-cvm.invalid";WINDOW.URL=new Proxy(NATIVE_URL,{construct:function(target,args){if(args.length>1){var base=args[1];var baseValue=typeof base==="string"?base:base&&typeof base.href==="string"?base.href:String(base);if(baseValue.indexOf("null/")===0){var syntheticBase=new NATIVE_URL(SYNTHETIC_ORIGIN+"/"+baseValue.slice(5));var resolved=new NATIVE_URL(args[0],syntheticBase);return {href:"null"+resolved.pathname+resolved.search+resolved.hash};}}return NATIVE_REFLECT.construct(target,args);}});})();</script><script data-hatch-cvm-storage="" nonce="">try{(function(){var APPLY=Reflect.apply;var GET=Reflect.get;var HAS=Object.prototype.hasOwnProperty;var ERROR=window.DOMException;var PROTO=window.Storage?window.Storage.prototype:Object.prototype;var make=function(){var data=new Map();var used=0;var write=function(key,value){key=String(key);value=String(value);var next=used+key.length+value.length-(data.has(key)?key.length+data.get(key).length:0);if(next>5000000)throw new ERROR("The quota has been exceeded.","QuotaExceededError");data.set(key,value);used=next;};var erase=function(key){key=String(key);if(!data.has(key))return;used-=key.length+data.get(key).length;data.delete(key);};var api={getItem:function(key){key=String(key);return data.has(key)?data.get(key):null;},setItem:function(key,value){write(key,value);},removeItem:function(key){erase(key);},clear:function(){data.clear();used=0;},key:function(index){var keys=Array.from(data.keys());index=Number(index);return index>=0&&index<keys.length?keys[index]:null;}};var target=Object.create(PROTO);var member=function(name){return name==="length"||APPLY(HAS,api,[name])||name in target;};return new Proxy(target,{get:function(_,name){if(name==="length")return data.size;if(typeof name==="string"&&APPLY(HAS,api,[name]))return api[name];if(typeof name!=="string"||name in target)return GET(target,name);return data.has(name)?data.get(name):undefined;},set:function(_,name,value){if(typeof name==="string"&&!member(name))write(name,value);return true;},has:function(_,name){return member(name)||(typeof name==="string"&&data.has(name));},deleteProperty:function(_,name){if(typeof name==="string")erase(name);return true;},ownKeys:function(){return Array.from(data.keys());},getOwnPropertyDescriptor:function(_,name){return typeof name==="string"&&data.has(name)?{value:data.get(name),writable:true,enumerable:true,configurable:true}:undefined;}});};var install=function(name){try{void window[name];return;}catch{}var storage=make();Object.defineProperty(window,name,{configurable:true,enumerable:true,get:function(){return storage;}});};install("localStorage");install("sessionStorage");})();}catch{}</script><script data-hatch-cvm-bridge="" nonce="">(function(){var TOKEN="ee74065c-9545-4dd0-94c4-ca385a85c63e";var PORT=null;var POST=null;var CLOSE=null;var RECEIVERS=new WeakMap();var ADD=window.addEventListener.bind(window);var REMOVE=window.removeEventListener.bind(window);var DISPATCH=window.dispatchEvent.bind(window);var APPLY=Reflect.apply;var WEAK_GET=WeakMap.prototype.get;var WEAK_SET=WeakMap.prototype.set;var STOP=window.Event.prototype.stopImmediatePropagation;var PREVENT=window.Event.prototype.preventDefault;var ASSIGN=Object.assign;var DEFINE=Object.defineProperty;var ERROR=Error;var STRING=String;var MESSAGE_EVENT=window.MessageEvent;var SIGNALS=Object.create(null);var SIGNAL_COUNT=0;var CONSOLE_ROWS=0;var CONSOLE_COUNTS=Object.create(null);var PENDING=[];var DELIVERY_EVENT=null;var DELIVERY_CONSUMED=false;var DELIVERY_FAILED=false;var DELIVERY_ERROR;var receiver=function(listener){var wrapped=APPLY(WEAK_GET,RECEIVERS,[listener]);if(wrapped)return wrapped;wrapped=function(event){try{if(typeof listener==="function")return APPLY(listener,window,[event]);if(listener&&typeof listener.handleEvent==="function")return listener.handleEvent(event);}catch(listenerError){if(event!==DELIVERY_EVENT)throw listenerError;if(DELIVERY_CONSUMED){DELIVERY_FAILED=true;DELIVERY_ERROR=listenerError;}}};APPLY(WEAK_SET,RECEIVERS,[listener,wrapped]);return wrapped;};window.addEventListener=function(type,listener,options){if(type!=="message"||listener==null)return ADD(type,listener,options);return ADD(type,receiver(listener),options);};window.removeEventListener=function(type,listener,options){if(type!=="message"||listener==null)return REMOVE(type,listener,options);var wrapped=APPLY(WEAK_GET,RECEIVERS,[listener]);return REMOVE(type,wrapped||listener,options);};var reply=function(data){var message=ASSIGN({bridgeToken:TOKEN},data);if(POST!==null){POST(message);return;}if(PENDING.length<14)PENDING.push(message);};var reportSignal=function(signal,resourceKind,consoleErrorKind,consoleErrorCount){var key=signal==="console_error"?signal+":"+consoleErrorKind+":"+consoleErrorCount:signal;if(SIGNAL_COUNT>=12||SIGNALS[key]||(signal==="console_error"&&CONSOLE_ROWS>=8))return;SIGNALS[key]=true;SIGNAL_COUNT+=1;if(signal==="console_error")CONSOLE_ROWS+=1;var message={type:"cvm-bridge:runtime-signal",protocol:1,signal:signal};if(resourceKind)message.resourceKind=resourceKind;if(consoleErrorKind){message.consoleErrorKind=consoleErrorKind;message.consoleErrorCount=consoleErrorCount;}reply(message);};var consoleKind=function(args){if(args.length===0)return "no_arguments";var kind=typeof args[0];if(kind==="string"||kind==="object"||kind==="function")return kind;if(kind==="number"||kind==="boolean"||kind==="bigint"||kind==="symbol"||kind==="undefined")return "primitive";return "other";};var CONSOLE=window.console;var CONSOLE_ERROR=CONSOLE&&CONSOLE.error;if(typeof CONSOLE_ERROR==="function"){try{CONSOLE.error=function(){try{var kind=consoleKind(arguments);var count=(CONSOLE_COUNTS[kind]||0)+1;CONSOLE_COUNTS[kind]=count;if(count===1||count===2||count===4||count===8||count===16||count===32)reportSignal("console_error",null,kind,count);}catch{}return APPLY(CONSOLE_ERROR,CONSOLE,arguments);};}catch{}}var resourceKind=function(target){var tag=target&&target.nodeName;if(tag==="SCRIPT")return "script";if(tag==="LINK")return target.rel&&STRING(target.rel).toLowerCase().split(/\s+/).includes("stylesheet")?"stylesheet":"other";if(tag==="IMG")return "image";if(tag==="AUDIO"||tag==="VIDEO"||tag==="SOURCE"||tag==="TRACK")return "media";if(tag==="IFRAME"||tag==="FRAME")return "frame";return "other";};var reportParsed=function(){reply({type:"cvm-bridge:document-loaded"});};var reportLoaded=function(){reportSignal("document_loaded");};ADD("pagehide",function(){reply({type:"cvm-bridge:document-unloading"});},{capture:true,once:true});ADD("error",function(runtimeErrorEvent){var target=runtimeErrorEvent.target;if(target&&target!==window&&target!==document)reportSignal("resource_load_error",resourceKind(target));else reportSignal("uncaught_exception");},true);ADD("unhandledrejection",function(){reportSignal("unhandled_rejection");});var SHD_POST=(function(){var send=parent.postMessage.bind(parent);return function(m){send(m,"*");};})();var SHD_ROWS=0;var SHD_SEEN=Object.create(null);var SHD_TYPES=["AbortError","AggregateError","DataCloneError","Error","EvalError","HierarchyRequestError","IndexSizeError","InvalidAccessError","InvalidCharacterError","InvalidStateError","NetworkError","NotAllowedError","NotFoundError","NotReadableError","NotSupportedError","QuotaExceededError","RangeError","ReferenceError","SecurityError","SyntaxError","TimeoutError","TypeError","URIError"];var SHD_ERROR=Error;var shdType=function(value){try{var name=value&&typeof value==="object"?value.name:undefined;if(typeof name==="string"&&SHD_TYPES.indexOf(name)!==-1)return name;return value instanceof SHD_ERROR?"CustomError":"NonError";}catch(typeError){return "NonError";}};var shdReport=function(kind,value){var errorType=shdType(value);var key=kind+":"+errorType;if(SHD_ROWS>=20||SHD_SEEN[key])return;SHD_SEEN[key]=true;SHD_ROWS+=1;SHD_POST({type:"hatch:space:html-error",protocol:1,errorCode:"internal_error",errorType:errorType});};ADD("error",function(errorEvent){var target=errorEvent.target;if(target&&target.nodeType===1)return;shdReport("uncaught",errorEvent.error);},true);ADD("unhandledrejection",function(rejectionEvent){shdReport("rejection",rejectionEvent.reason);});ADD("message",function(checkEvent){var data=checkEvent.data;if(checkEvent.source!==parent||!data||typeof data!=="object"||data.type!=="hatch:space:blank-check"||data.protocol!==1||typeof data.nonce!=="string"||data.nonce.length!==36)return;var blank;try{blank=(() => { const b = document.body; if (!b) return true; if ((b.innerText || '').trim().length > 0) return false; for (const el of b.querySelectorAll('img,svg,canvas,video,iframe,input,button')) { const r = el.getBoundingClientRect(); if (r.width * r.height > 0) return false; } return true; })();}catch(blankError){return;}SHD_POST({type:"hatch:space:blank-result",protocol:1,nonce:data.nonce,blank:blank===true});},true);SHD_POST({type:"hatch:space:document-start",protocol:1});try{(function(ADD){var APPLY=Reflect.apply;var CONSTRUCT=Reflect.construct;var LISTEN=EventTarget.prototype.addEventListener;var ABORT=window.DOMException;var ELEMENT=window.HTMLMediaElement;var MEDIA=ELEMENT&&ELEMENT.prototype;var PLAY=MEDIA&&MEDIA.play;var PAUSE=MEDIA&&MEDIA.pause;var CONTEXT=window.AudioContext||window.webkitAudioContext;var RESUME=CONTEXT&&CONTEXT.prototype.resume;var SUSPEND=CONTEXT&&CONTEXT.prototype.suspend;var HELD=false;var PLAYING=new Set();var CONTEXTS=new Set();var RESTART=new Set();var WAITING=[];var quiet=function(result){if(result&&typeof result.catch==="function")result.catch(function(){});};var wait=function(target,start){return new Promise(function(resolve,reject){WAITING.push({target:target,start:start,resolve:resolve,reject:reject});});};var cancel=function(target){RESTART.delete(target);for(var i=WAITING.length-1;i>=0;i-=1)if(WAITING[i].target===target){var waiting=WAITING.splice(i,1)[0];waiting.reject(new ABORT("The request was interrupted.","AbortError"));}};var pauseMedia=function(media){if(media.paused||media.ended)return;RESTART.add(media);APPLY(PAUSE,media,[]);};var suspendContext=function(context){if(context.state==="closed")return;RESTART.add(context);quiet(APPLY(SUSPEND,context,[]));};if(typeof PLAY==="function"&&typeof PAUSE==="function"){var onStop=function(){if(this.paused||this.ended)PLAYING.delete(this);};var onEmptied=function(){PLAYING.delete(this);RESTART.delete(this);};var watch=function(media){APPLY(LISTEN,media,["play",onPlay]);APPLY(LISTEN,media,["pause",onStop]);APPLY(LISTEN,media,["ended",onStop]);APPLY(LISTEN,media,["emptied",onEmptied]);};var onPlay=function(playEvent){var media=playEvent.target;if(!(media instanceof ELEMENT))return;watch(media);PLAYING.add(media);if(HELD)pauseMedia(media);};ADD("play",onPlay,true);MEDIA.play=function(){var media=this;if(media instanceof ELEMENT){watch(media);if(HELD)return wait(media,function(){return APPLY(PLAY,media,[]);});}return APPLY(PLAY,media,arguments);};MEDIA.pause=function(){cancel(this);return APPLY(PAUSE,this,arguments);};}if(typeof CONTEXT==="function"&&typeof RESUME==="function"&&typeof SUSPEND==="function"){var onState=function(){if(this.state==="closed"){CONTEXTS.delete(this);RESTART.delete(this);}else if(HELD&&this.state==="running")suspendContext(this);};var TRACKED=new Proxy(CONTEXT,{construct:function(target,args,newTarget){var context=CONSTRUCT(target,args,newTarget);CONTEXTS.add(context);APPLY(LISTEN,context,["statechange",onState]);if(HELD)suspendContext(context);return context;}});if(window.AudioContext===CONTEXT)window.AudioContext=TRACKED;if(window.webkitAudioContext===CONTEXT)window.webkitAudioContext=TRACKED;CONTEXT.prototype.resume=function(){var context=this;if(HELD&&CONTEXTS.has(context))return wait(context,function(){return APPLY(RESUME,context,[]);});return APPLY(RESUME,context,arguments);};CONTEXT.prototype.suspend=function(){cancel(this);return APPLY(SUSPEND,this,arguments);};}var hold=function(){if(HELD)return;HELD=true;PLAYING.forEach(function(media){try{pauseMedia(media);}catch{}});PLAYING.clear();CONTEXTS.forEach(function(context){try{if(context.state==="running")suspendContext(context);}catch{}});};var release=function(){if(!HELD)return;HELD=false;var restart=RESTART;RESTART=new Set();var waiting=WAITING;WAITING=[];restart.forEach(function(target){try{if(CONTEXTS.has(target))quiet(APPLY(RESUME,target,[]));else if(target.paused&&!target.ended)quiet(APPLY(PLAY,target,[]));}catch{}});for(var i=0;i<waiting.length;i+=1){var entry=waiting[i];try{entry.resolve(entry.start());}catch(startError){entry.reject(startError);}}};ADD("message",function(audioEvent){var data=audioEvent.data;if(audioEvent.source!==parent||!data||typeof data!=="object"||data.type!=="hatch:space:audio"||data.protocol!==1||typeof data.audible!=="boolean")return;if(data.audible)release();else hold();},true);})(ADD);}catch{}var LOCATION=window.location;var URL_CONSTRUCTOR=window.URL;var GET_ELEMENT_BY_ID=window.Document.prototype.getElementById;var GET_ELEMENTS_BY_TAG_NAME=window.Document.prototype.getElementsByTagName;var scrollToFragment=function(fragment){if(!fragment)return;var decoded=fragment;try{decoded=decodeURIComponent(fragment);}catch{}var target=APPLY(GET_ELEMENT_BY_ID,document,[fragment])||APPLY(GET_ELEMENT_BY_ID,document,[decoded]);if(!target){var anchors=APPLY(GET_ELEMENTS_BY_TAG_NAME,document,["a"]);for(var anchorIndex=0;anchorIndex<anchors.length&&!target;anchorIndex+=1){var anchorName=anchors[anchorIndex].getAttribute("name");if(anchorName===fragment||anchorName===decoded)target=anchors[anchorIndex];}}if(target){if(typeof target.scrollIntoView==="function")target.scrollIntoView();}else if(decoded.toLowerCase()==="top")window.scrollTo(0,0);};var parseUrl=function(value){if(typeof value!=="string")return null;try{return new URL_CONSTRUCTOR(value,document.baseURI);}catch{return null;}};var withoutFragment=function(href){var hashIndex=href.indexOf("#");return hashIndex===-1?href:href.slice(0,hashIndex);};var targetsThisFrame=function(target){if(target===null){var base=document.querySelector("base[target]");target=base?base.getAttribute("target"):"";}target=STRING(target).trim().toLowerCase();return target===""||target==="_self";};var OPEN_SPACE_LINK=(function(){var SCOPE={"sourceSlug":"aplikasi-pencatatan-keuangan-statis","sourceOrigin":"https://muse.ai","appOrigin":"https://muse.ai","allowRelative":true};var RESOLVE=function r(e,t){if(0===e.length||e.length>2048||/[\s\\\u0000-\u001f\u007f]/.test(e)||e.startsWith("#"))return null;let r=e;if(/^https?:\/\//i.test(e)){let n=/^[Hh][Tt][Tt][Pp][Ss]:\/\/[^/?#@]+\/s\/([a-z0-9-]{1,200})\/([A-Za-z0-9_-]{43})$/.exec(e);if(null!=n&&null!=n[1]&&null!=n[2])return{kind:"share",shortcode:n[1],shareKey:n[2]};let a=/^(https?:\/\/[^/?#]+)(\/[^#]*)?(#.*)?$/i.exec(e);if(null==a||null==a[1])return null;try{let e=new URL(a[1]);if(""!==e.username||""!==e.password||e.origin!==t.sourceOrigin&&e.origin!==t.appOrigin)return null}catch{return null}r=(a[2]??"/")+(a[3]??"")}else t.allowRelative&&/^\.\.\/[A-Za-z0-9]/.test(e)&&(r=`/spaces/v2/${e.slice(3)}`);let n=/^\/(?:spaces\/v2|space|library\/artifacts)\/([A-Za-z0-9][A-Za-z0-9_-]{0,127})\/?([?#].*)?$/.exec(r);return null==n||null==n[1]||n[1]===t.sourceSlug?null:null!=n[2]?{kind:"unsupported"}:{kind:"space",slug:n[1]}};var POST=parent.postMessage.bind(parent);var PREVENT=Event.prototype.preventDefault;var ADD=window.addEventListener.bind(window);var APPLY=Reflect.apply;var GET=Element.prototype.getAttribute;var HAS=Element.prototype.hasAttribute;var PATH=Event.prototype.composedPath;var MATCHES=Element.prototype.matches;var ROOT_PATH=location.pathname;var URL_CTOR=URL;var CHANNEL=MessageChannel;var PORT_POST=MessagePort.prototype.postMessage;var PORT_CLOSE=MessagePort.prototype.close;var PORT_START=MessagePort.prototype.start;var LISTEN=EventTarget.prototype.addEventListener;var KEY=null;var PORT=null;var close=function(){if(PORT!==null){APPLY(PORT_POST,PORT,[{type:"closed"}]);APPLY(PORT_CLOSE,PORT,[]);PORT=null;}};ADD("pagehide",close,true);if(KEY!==null){var channel=new CHANNEL();PORT=channel.port1;APPLY(LISTEN,PORT,["message",function(event){if(event.data?.type==="finished")close();}]);APPLY(PORT_START,PORT,[]);POST({type:"hatch:space:link-bootstrap",protocol:1,k:KEY},"*",[channel.port2]);var cleanUrl=new URL_CTOR(location.href);cleanUrl.searchParams.delete("__hatch_space_link_key");history.replaceState(history.state,"",cleanUrl.href);}if(!SCOPE.sourceOrigin)SCOPE.sourceOrigin=location.origin;ADD("message",function(event){if(!event.isTrusted||event.source!==parent)return;var data=event.data;if(!data||data.protocol!==1)return;if(KEY!==null&&data.type==="hatch:space:link-host-ready"){SCOPE.appOrigin=event.origin;return;}if(data.type!=="hatch:space:confirm-open"||PORT===null||data.id!==KEY||event.origin!==SCOPE.appOrigin||typeof data.challenge!=="string"||data.challenge.length!==36)return;APPLY(PORT_POST,PORT,[{type:"confirmed",challenge:data.challenge}]);});return function(event){if(!event.isTrusted||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||!navigator.userActivation?.isActive)return false;var path=APPLY(PATH,event,[]);var link=null;for(var i=0;i<path.length;i+=1){var node=path[i];if(!(node instanceof Element))continue;if(APPLY(MATCHES,node,['[inert],[disabled],[aria-disabled="true"]']))return false;if(link===null&&APPLY(MATCHES,node,["a,area"]))link=node;}if(link===null||APPLY(HAS,link,["download"]))return false;var target=APPLY(GET,link,["target"]);if(target===null){var base=document.querySelector("base[target]");target=base?APPLY(GET,base,["target"]):"";}if(!["","_self","_top","_parent","_blank"].includes((target||"").toLowerCase()))return false;var href=APPLY(GET,link,["href"])??APPLY(GET,link,["xlink:href"]);var relative=SCOPE.allowRelative&&location.pathname===ROOT_PATH;var hrefBase=document.querySelector("base[href]");if(hrefBase){try{var baseUrl=new URL_CTOR(APPLY(GET,hrefBase,["href"]),location.href);relative=relative&&!baseUrl.search&&!baseUrl.hash&&((baseUrl.origin===SCOPE.sourceOrigin&&baseUrl.pathname===ROOT_PATH)||(baseUrl.origin===SCOPE.appOrigin&&baseUrl.pathname==="/spaces/v2/"+SCOPE.sourceSlug+"/"));}catch{relative=false;}}if(typeof href!=="string")return false;var destination=RESOLVE(href,{...SCOPE,allowRelative:relative});if(destination===null||(destination.kind==="share"&&(KEY!==null||(target||"").toLowerCase()==="_blank")))return false;APPLY(PREVENT,event,[]);POST({type:"hatch:space:open",protocol:1,href:href},"*");return true;};})();var guardClick=function(clickEvent){if(OPEN_SPACE_LINK(clickEvent))return;if(clickEvent.defaultPrevented||clickEvent.button!==0||clickEvent.metaKey||clickEvent.ctrlKey||clickEvent.shiftKey||clickEvent.altKey)return;var path=clickEvent.composedPath();var link=null;for(var pathIndex=0;pathIndex<path.length&&link===null;pathIndex+=1){var node=path[pathIndex];if(node&&typeof node.matches==="function"&&node.matches("a,area"))link=node;}if(link===null||!(link.hasAttribute("href")||link.hasAttribute("xlink:href"))||link.hasAttribute("download")||!targetsThisFrame(link.getAttribute("target")))return;var href=link.href;if(typeof href!=="string")href=href&&href.baseVal;var destination=parseUrl(href);if(destination!==null&&destination.protocol==="javascript:")return;APPLY(PREVENT,clickEvent,[]);if(destination!==null&&destination.href.indexOf("#")!==-1&&withoutFragment(destination.href)===withoutFragment(LOCATION.href))scrollToFragment(destination.hash.slice(1));};ADD("click",function(event){if(!event.isTrusted)guardClick(event);});(function(){var ADD=EventTarget.prototype.addEventListener;var REMOVE=EventTarget.prototype.removeEventListener;var APPLY=Reflect.apply;var PATH=Event.prototype.composedPath;var STOPPED=Object.getOwnPropertyDescriptor(Event.prototype,"cancelBubble").get;var PENDING=null;var TARGETS=[];var clear=function(){PENDING=null;var targets=TARGETS;TARGETS=[];for(var i=0;i<targets.length;i+=1)APPLY(REMOVE,targets[i],["click",finish]);};var finish=function(event){if(event!==PENDING)return;if(this!==window&&!APPLY(STOPPED,event,[]))return;clear();guardClick(event);};APPLY(ADD,window,["pagehide",clear,true]);APPLY(ADD,window,["click",function(event){if(!event.isTrusted)return;clear();var path=APPLY(PATH,event,[]);PENDING=event;TARGETS=path;try{for(var i=0;i<path.length;i+=1)APPLY(ADD,path[i],["click",finish]);}catch(error){clear();throw error;}},true]);})();ADD("submit",function(submitEvent){var form=submitEvent.target;var submitter=submitEvent.submitter;if(submitEvent.defaultPrevented||!form||form.nodeName!=="FORM")return;var formValue=function(submitterName,formName){return submitter&&submitter.hasAttribute(submitterName)?submitter.getAttribute(submitterName):form.getAttribute(formName);};if(STRING(formValue("formmethod","method")||"").trim().toLowerCase()==="dialog"||!targetsThisFrame(formValue("formtarget","target")))return;var destination=parseUrl(formValue("formaction","action")||LOCATION.href);if(destination!==null&&destination.protocol==="javascript:")return;APPLY(PREVENT,submitEvent,[]);});var WAIT_HOSTS={"ajax.googleapis.com":"google_libraries","cdn.jsdelivr.net":"jsdelivr","cdn.tailwindcss.com":"tailwind","cdnjs.cloudflare.com":"cdnjs","code.jquery.com":"jquery","esm.sh":"esm_sh","fastly.jsdelivr.net":"jsdelivr","fonts.googleapis.com":"google_fonts","fonts.gstatic.com":"google_fonts","kit.fontawesome.com":"fontawesome","unpkg.com":"unpkg","use.fontawesome.com":"fontawesome"};var HAS_OWN=Object.prototype.hasOwnProperty;var WAITING=[];var WAIT_STATE="";var WAIT_REPORTS=0;var MUTATION_OBSERVER=window.MutationObserver;var waitHost=function(element){var url=parseUrl(element.getAttribute("src")||element.getAttribute("href"));return url!==null&&APPLY(HAS_OWN,WAIT_HOSTS,[url.hostname])?WAIT_HOSTS[url.hostname]:"other";};var blocksParse=function(node){if(!node||node.nodeType!==1)return false;if(node.nodeName==="SCRIPT"){var scriptType=STRING(node.type).trim().toLowerCase();return node.hasAttribute("src")&&!node.async&&!node.defer&&(scriptType===""||scriptType.indexOf("javascript")!==-1||scriptType.indexOf("ecmascript")!==-1);}var rel=STRING(node.rel).toLowerCase().split(/\s+/);return node.nodeName==="LINK"&&node.hasAttribute("href")&&rel.includes("stylesheet")&&!rel.includes("alternate");};var postWaiting=function(){if(POST===null||WAIT_REPORTS>=64)return;WAIT_REPORTS+=1;POST({type:"cvm-bridge:document-waiting",bridgeToken:TOKEN,waiting:WAIT_STATE});};var reportWaiting=function(){var waiting=null;for(var waitIndex=0;waitIndex<WAITING.length&&waiting===null;waitIndex+=1)if(WAITING[waitIndex].nodeName==="SCRIPT")waiting=WAITING[waitIndex];if(waiting===null&&WAITING.length>0)waiting=WAITING[0];var state=waiting===null?"none":(waiting.nodeName==="SCRIPT"?"script":"stylesheet")+":"+waitHost(waiting);if(state===WAIT_STATE)return;WAIT_STATE=state;postWaiting();};var settleWaiting=function(settleEvent){var settled=WAITING.indexOf(settleEvent.target);if(settled===-1)return;WAITING.splice(settled,1);reportWaiting();};var DOCUMENT_ADD=document.addEventListener.bind(document);DOCUMENT_ADD("load",settleWaiting,true);DOCUMENT_ADD("error",settleWaiting,true);if(typeof MUTATION_OBSERVER==="function"){var WAIT_OBSERVER=new MUTATION_OBSERVER(function(records){if(document.readyState!=="loading")return;for(var recordIndex=0;recordIndex<records.length;recordIndex+=1){var added=records[recordIndex].addedNodes;for(var addedIndex=0;addedIndex<added.length;addedIndex+=1)if(blocksParse(added[addedIndex]))WAITING.push(added[addedIndex]);}reportWaiting();});WAIT_OBSERVER.observe(document,{childList:true,subtree:true});ADD("DOMContentLoaded",function(){WAIT_OBSERVER.disconnect();WAITING.length=0;reportWaiting();},{once:true});}ADD("message",function(messageEvent){var data=messageEvent.data;if(messageEvent.source!==parent||!data||typeof data!=="object"||data.bridgeToken!==TOKEN)return;if(data.type==="cvm-inner:install-bridge"&&PORT===null){APPLY(STOP,messageEvent,[]);var bridgePort=messageEvent.ports&&messageEvent.ports[0];if(!bridgePort)return;PORT=bridgePort;POST=PORT.postMessage.bind(PORT);CLOSE=PORT.close;for(var pendingIndex=0;pendingIndex<PENDING.length;pendingIndex+=1)POST(PENDING[pendingIndex]);PENDING.length=0;if(WAIT_STATE!=="")postWaiting();PORT.onmessage=function(portEvent){var portData=portEvent.data;if(!portData||typeof portData!=="object"||portData.bridgeToken!==TOKEN)return;if(portData.type!=="cvm-bridge:init-port"||typeof portData.id!=="string")return;var tunnel=portEvent.ports&&portEvent.ports[0];if(!tunnel){reply({type:"cvm-bridge:tunnel-failed",id:portData.id,message:"Missing tunnel port"});return;}var consumed=false;var receiverEvent=new MESSAGE_EVENT("message",{data:{type:"bundle:init-port"},source:null});DEFINE(receiverEvent,"ports",{get:function(){consumed=true;DELIVERY_CONSUMED=true;APPLY(STOP,receiverEvent,[]);return [tunnel];}});try{DELIVERY_EVENT=receiverEvent;DELIVERY_CONSUMED=false;DELIVERY_FAILED=false;DELIVERY_ERROR=undefined;DISPATCH(receiverEvent);DELIVERY_EVENT=null;if(DELIVERY_FAILED)throw DELIVERY_ERROR;if(!consumed)throw new ERROR("Missing bundle tunnel receiver");reply({type:"cvm-bridge:tunnel-ready",id:portData.id});}catch(err){DELIVERY_EVENT=null;try{APPLY(CLOSE,tunnel,[]);}catch{}var errorMessage;try{errorMessage=err&&typeof err==="object"&&typeof err.message==="string"?err.message:STRING(err);}catch{errorMessage="Bundle tunnel receiver failed";}reply({type:"cvm-bridge:tunnel-failed",id:portData.id,message:errorMessage});}};PORT.start();if(document.readyState==="loading")ADD("DOMContentLoaded",reportParsed,{once:true});else reportParsed();if(document.readyState==="complete")reportLoaded();else ADD("load",reportLoaded,{once:true});return;}if(data.type!=="cvm-bridge:confirm-document"||PORT===null||typeof data.id!=="string")return;reply({type:"cvm-bridge:document-confirmed",id:data.id});});ADD("error",function(errorEvent){if(DELIVERY_EVENT===null||!DELIVERY_CONSUMED)return;DELIVERY_FAILED=true;DELIVERY_ERROR=errorEvent.error||new ERROR(errorEvent.message||"Bundle tunnel receiver failed");APPLY(PREVENT,errorEvent,[]);},{capture:true});parent.postMessage({type:"cvm-inner:document-ready",bridgeToken:TOKEN},"*");})();</script><style>html img,html video,html canvas{height:revert-layer}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0f766e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Catatan Keuangan">
+<meta name="application-name" content="Catatan Keuangan">
+<meta name="description" content="Aplikasi pencatatan keuangan pribadi: pemasukan, pengeluaran, tabungan, wish list, dan anggaran bulanan. Dibuat oleh Aditia Hermawan.">
+<link rel="manifest" data-hatch-href="assets/manifest.webmanifest" href="blob:null/f041eae1-9f2f-471f-8622-0940355ba3e3">
+<link rel="icon" type="image/png" sizes="192x192" data-hatch-href="assets/icon-192.png" href="blob:null/f7ce6a96-e1f9-4c01-8c3e-c7d52c108e2c">
+<link rel="icon" type="image/png" sizes="512x512" data-hatch-href="assets/icon-512.png" href="blob:null/7f78a374-d7ca-4d31-9039-88ab61ea5916">
+<link rel="apple-touch-icon" data-hatch-href="assets/apple-touch-icon.png" href="blob:null/0a71d579-353f-4ae3-8824-8786cc77d5b7">
+
+<title>Catatan Keuangan — Aplikasi Pencatatan Keuangan</title>
+<style>
+:root{
+  --bg:#f4f6f5; --surface:#ffffff; --surface2:#eef3f1; --text:#17211e; --muted:#5c6b66;
+  --border:#d9e2de; --accent:#0f766e; --accent-dark:#0b5a54; --accent-soft:#d7efec;
+  --income:#15803d; --expense:#dc2626; --warn:#b45309; --warn-bg:#fef3c7;
+  --danger:#dc2626; --shadow:0 2px 10px rgba(15,40,35,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#101614; --surface:#1a2320; --surface2:#232e2a; --text:#e8efec; --muted:#9db0a8;
+    --border:#33423c; --accent:#2dd4bf; --accent-dark:#5eead4; --accent-soft:#134e4a;
+    --income:#4ade80; --expense:#f87171; --warn:#fbbf24; --warn-bg:#3a2c07;
+    --danger:#f87171; --shadow:0 2px 10px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.45}
+button,[role="button"],select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer}
+input:not([type="checkbox"]),select,textarea{min-height:44px}
+a{color:var(--accent-dark)}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:18px;margin:0 0 10px}
+h3{font-size:15px;margin:0 0 6px}
+p{margin:0 0 8px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+
+/* ---------- Splash (HTML/CSS murni, tampil tanpa JS) ---------- */
+#splash{position:fixed;top:0;left:0;right:0;bottom:0;z-index:999;background:#0f766e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;-webkit-animation:splashHide .45s ease-in 5s forwards;animation:splashHide .45s ease-in 5s forwards}
+#splash .logo{width:84px;height:84px;border-radius:22px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+#splash h1{font-size:24px;margin:0 0 6px;color:#fff}
+#splash .sub{opacity:.85;font-size:14px;margin-bottom:34px}
+#splash .credit{font-size:13px;opacity:.9}
+#splash .credit b{font-size:15px}
+#splash .tap{margin-top:22px;font-size:12px;opacity:.65}
+@-webkit-keyframes splashHide{to{opacity:0;visibility:hidden}}
+@keyframes splashHide{to{opacity:0;visibility:hidden}}
+
+/* ---------- Layout ---------- */
+/* #app selalu tampil (tidak digembok display:none): konten tetap muncul walau JS gagal jalan.
+   Banner .js-warn hanya terlihat bila JS tidak berhasil init; JS menyembunyikannya via kelas js-ok di <html>. */
+.js-warn{display:block;background:var(--warn-bg);color:var(--warn);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-size:14px;margin-bottom:14px}
+html.js-ok .js-warn{display:none}
+.layout{display:flex;min-height:100vh}
+.sidebar{display:none}
+.main{flex:1;padding:16px 14px 96px;max-width:860px;margin:0 auto;width:100%}
+@media (min-width:900px){
+  .sidebar{display:flex;flex-direction:column;gap:4px;width:230px;flex:none;background:var(--surface);border-right:1px solid var(--border);padding:20px 12px;position:sticky;top:0;height:100vh}
+  .sidebar .brand{font-weight:800;font-size:17px;padding:4px 10px 16px}
+  .main{padding:26px 28px 40px}
+  .bottomnav{display:none !important}
+}
+.navbtn{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-radius:10px;padding:12px 10px;text-align:left;font-size:15px;color:var(--text);min-height:48px}
+.navbtn.active{background:var(--accent-soft);color:var(--accent-dark);font-weight:700}
+.navbtn svg{flex:none}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--border);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+.bottomnav button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;padding:8px 2px 6px;color:var(--muted);min-height:58px}
+.bottomnav button.active{color:var(--accent-dark);font-weight:700}
+.view{display:none}
+.view.active{display:block}
+
+/* ---------- Komponen ---------- */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.saldo-card{background:var(--accent);color:#fff;border:0}
+.saldo-card .muted{color:rgba(255,255,255,.8)}
+.saldo-big{font-size:30px;font-weight:800;letter-spacing:-.5px;margin:2px 0 12px}
+.row2{display:flex;gap:12px}
+.row2>div{flex:1;background:rgba(255,255,255,.14);border-radius:10px;padding:10px 12px}
+.row2 .lbl{font-size:12px;opacity:.85}
+.row2 .val{font-weight:700;font-size:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.grid2{grid-template-columns:1fr}}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700;min-height:44px}
+.btn.secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.btn.danger{background:var(--danger);color:#fff}
+.btn.small-btn{min-height:38px;padding:6px 12px;font-size:13px;border-radius:8px}
+.btn.block{width:100%}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
+input[type="text"],input[type="number"],input[type="date"],input[type="month"],input[type="url"],select,textarea{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+textarea{min-height:70px}
+.inline-form{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.inline-form>div{flex:1;min-width:110px}
+.tx-item{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.tx-item:last-child{border-bottom:0}
+.tx-ic{width:40px;height:40px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.tx-ic.in{background:var(--accent-soft);color:var(--income)}
+.tx-ic.out{background:#fde8e8;color:var(--expense)}
+@media (prefers-color-scheme: dark){.tx-ic.out{background:#3d1a1a}}
+.tx-main{flex:1;min-width:0}
+.tx-amt{font-weight:700;white-space:nowrap}
+.tx-amt.in{color:var(--income)} .tx-amt.out{color:var(--expense)}
+.date-head{font-size:13px;font-weight:700;color:var(--muted);margin:16px 0 2px;text-transform:capitalize}
+.progress{height:10px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:8px 0 6px}
+.progress>div{height:100%;border-radius:99px;background:var(--accent)}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--surface2);color:var(--muted)}
+.chip.high{background:#fde8e8;color:var(--expense)}
+.chip.med{background:var(--warn-bg);color:var(--warn)}
+.chip.done{background:var(--accent-soft);color:var(--accent-dark)}
+.warnbox{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:13px;font-weight:600;margin-top:8px}
+.empty{border:1.5px dashed var(--border);border-radius:14px;padding:26px 18px;text-align:center;color:var(--muted);margin-bottom:14px;background:var(--surface)}
+.empty b{color:var(--text);display:block;font-size:16px;margin-bottom:4px}
+.bar-row{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13px}
+.bar-row .nm{width:96px;flex:none}
+.bar-row .track{flex:1;height:12px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.bar-row .fill{height:100%;background:var(--expense);border-radius:99px}
+.bar-row .vl{width:110px;flex:none;text-align:right;font-weight:600}
+.chart{display:flex;align-items:flex-end;gap:6px;height:130px;padding-top:8px}
+.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.chart .bars{display:flex;gap:3px;align-items:flex-end;height:96px}
+.chart .b{width:13px;border-radius:4px 4px 0 0;min-height:2px}
+.chart .b.in{background:var(--income)} .chart .b.out{background:var(--expense)}
+.chart .cl{font-size:11px;color:var(--muted)}
+.legend{font-size:12px;color:var(--muted);display:flex;gap:16px;margin-top:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.modal-bg{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);z-index:200;align-items:center;justify-content:center;padding:18px}
+.modal-bg.open{display:flex}
+.modal{background:var(--surface);border-radius:16px;padding:22px;max-width:420px;width:100%}
+pre{background:#0d1512;color:#c9f5ec;border-radius:10px;padding:12px;font-size:12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.5}
+@media (prefers-color-scheme: dark){pre{background:#050807}}
+.step{display:flex;gap:12px;margin-bottom:14px}
+.step .n{width:30px;height:30px;flex:none;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.step div{flex:1;min-width:0}
+.toast{display:none;position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:11px 18px;border-radius:99px;font-size:14px;font-weight:600;z-index:300;box-shadow:var(--shadow);max-width:90%;text-align:center}
+@media (min-width:900px){.toast{bottom:30px}}
+.swatch{width:16px;height:16px;border-radius:50%;display:inline-block;vertical-align:-3px;margin-right:6px}
+.kbd{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+
+/* Widget */
+#widgetView{display:none}
+html[data-hatch-view="widget"] #widgetView{display:block}
+html[data-hatch-view="widget"] #splash,html[data-hatch-view="widget"] #app{display:none !important}
+#widgetView{padding:16px;font-family:inherit}
+#widgetView .w-saldo{font-size:26px;font-weight:800}
+</style>
+
+<style id="app-theme">
+/* ===== Tampilan seperti aplikasi native (mobile-first) ===== */
+*{-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}
+body{background:#d9e6e1}
+@media (prefers-color-scheme: dark){body{background:#060a09}}
+.layout{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh;min-height:100dvh;box-shadow:0 0 44px rgba(10,35,30,.22);position:relative}
+.sidebar{display:none !important}
+.main{padding:0 18px 118px;max-width:480px}
+@media (min-width:900px){.main{padding:0 18px 118px}.bottomnav{display:flex !important}}
+
+/* Bar atas aplikasi */
+.appbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:12px;padding:14px 2px 12px;background:var(--bg)}
+@supports (backdrop-filter:blur(8px)){.appbar{background:transparent;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}}
+.avatar{width:44px;height:44px;flex:none;border-radius:50%;background:linear-gradient(135deg,#14b8a6,#0f766e);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(15,118,110,.35);letter-spacing:.5px}
+.appbar-tx{flex:1;min-width:0}
+.appbar-hi{font-size:12.5px;color:var(--muted);line-height:1.2}
+.appbar-name{font-size:16.5px;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{width:44px;height:44px;flex:none;border:1px solid var(--border);background:var(--surface);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text);box-shadow:var(--shadow)}
+.icon-btn:active{transform:scale(.94)}
+
+/* Judul halaman ala aplikasi */
+.view h1{font-size:21px;font-weight:800;letter-spacing:-.3px;margin:6px 0 2px}
+#view-home>h1{display:none}
+#homeDate{font-size:13px;margin:2px 0 12px}
+
+/* Animasi pindah halaman */
+.view.active{animation:viewIn .26s ease both}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.view.active{animation:none}.fab:active,.icon-btn:active,.qa:active{transform:none}}
+
+/* Kartu lebih lembut, tanpa garis tepi keras */
+.card{border:0;border-radius:20px;box-shadow:0 4px 18px rgba(15,45,40,.07);padding:18px;margin-bottom:14px}
+@media (prefers-color-scheme: dark){.card{box-shadow:0 4px 18px rgba(0,0,0,.4)}}
+
+/* Kartu saldo: pahlawan Beranda */
+.saldo-card{background:linear-gradient(135deg,#0d9488 0%,#0f766e 48%,#115e59 100%);border-radius:26px;padding:22px 20px 20px;position:relative;overflow:hidden;box-shadow:0 12px 28px rgba(15,118,110,.35)}
+.saldo-card::before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.09);top:-95px;right:-55px}
+.saldo-card::after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.07);bottom:-70px;left:34%}
+.saldo-card .muted{font-size:13px;letter-spacing:.2px}
+.saldo-big{font-size:34px;margin:4px 0 16px;position:relative;z-index:1}
+.saldo-card .row2{position:relative;z-index:1}
+.saldo-card .row2>div{border-radius:14px;padding:11px 13px;background:rgba(255,255,255,.16)}
+
+/* Aksi cepat Beranda */
+.quick-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:2px 0 16px}
+.qa{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--text);padding:4px 2px;min-height:0}
+.qa-ic{width:52px;height:52px;border-radius:18px;background:var(--surface);box-shadow:0 4px 14px rgba(15,45,40,.09);display:flex;align-items:center;justify-content:center;color:var(--accent-dark)}
+.qa:active{transform:scale(.95)}
+.qa:active .qa-ic{background:var(--accent-soft)}
+
+/* Tombol & kolom isian ala aplikasi */
+.btn{border-radius:14px;padding:11px 18px;box-shadow:0 5px 14px rgba(15,118,110,.22)}
+.btn.secondary{box-shadow:none}
+.btn.small-btn{border-radius:10px;box-shadow:none}
+input[type="text"],input[type="number"],input[type="date"],input[type="month"],input[type="url"],select,textarea{background:var(--surface2);border:1.5px solid transparent;border-radius:14px;padding:11px 13px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);background:var(--surface)}
+.tx-item{background:var(--surface);border:0;border-radius:16px;padding:13px 14px;margin-bottom:10px;box-shadow:0 3px 12px rgba(15,45,40,.06);align-items:center}
+.date-head{margin:16px 2px 8px}
+.empty{border:0;border-radius:20px;box-shadow:0 4px 18px rgba(15,45,40,.06)}
+.progress{height:11px}
+
+/* Navigasi bawah ala Material: indikator pil untuk tab aktif */
+.bottomnav{left:50%;right:auto;transform:translateX(-50%);width:100%;max-width:480px;border-top:0;box-shadow:0 -6px 24px rgba(10,35,30,.12);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:65}
+.bottomnav button{gap:3px;font-size:11px;padding:4px 2px 2px;min-height:56px;border-radius:14px}
+.bottomnav button svg{border-radius:99px;padding:3px 13px;width:48px;height:29px;transition:background .18s ease}
+.bottomnav button.active{color:var(--accent-dark)}
+.bottomnav button.active svg{background:var(--accent-soft)}
+.bottomnav button:active svg{background:var(--accent-soft)}
+
+/* Tombol tambah melayang (FAB) */
+.fab{position:fixed;bottom:96px;right:max(18px,calc(50% - 222px));z-index:70;width:58px;height:58px;min-height:58px;border:0;border-radius:19px;background:linear-gradient(135deg,#14b8a6,#0f766e);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(15,118,110,.45);cursor:pointer}
+.fab:active{transform:scale(.93)}
+
+/* Menu Lainnya */
+.menu-list{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.menu-tile{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:var(--surface);border:0;border-radius:18px;padding:15px 16px;box-shadow:0 4px 16px rgba(15,45,40,.07);color:var(--text);min-height:0}
+.menu-tile:active{transform:scale(.98)}
+.mt-ic{width:44px;height:44px;flex:none;border-radius:14px;background:var(--accent-soft);color:var(--accent-dark);display:flex;align-items:center;justify-content:center}
+.mt-tx{flex:1;min-width:0}
+.mt-tx b{display:block;font-size:15.5px}
+.mt-tx small{color:var(--muted);font-size:12.5px}
+.mt-ch{color:var(--muted);flex:none;display:flex}
+
+/* Modal jadi bottom sheet */
+.modal-bg{align-items:flex-end;justify-content:center;padding:0}
+.modal{border-radius:26px 26px 0 0;max-width:480px;width:100%;padding:24px 22px calc(24px + env(safe-area-inset-bottom));animation:sheetUp .28s ease both}
+@keyframes sheetUp{from{transform:translateY(36px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){.modal{animation:none}}
+.toast{bottom:168px}
+
+/* Splash: bilah muat berjalan selama 5 detik */
+#splash{background:linear-gradient(160deg,#0d9488 0%,#0f766e 55%,#134e4a 100%)}
+#splash .logo{box-shadow:0 14px 30px rgba(0,0,0,.25);border-radius:26px}
+#splash::after{content:"";position:absolute;left:50%;bottom:64px;transform:translateX(-50%);width:120px;height:4px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden}
+#splash .loadbar{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);width:120px;height:4px;border-radius:99px;overflow:hidden}
+#splash .loadbar i{display:block;height:100%;width:0;background:#fff;border-radius:99px;-webkit-animation:loadFill 5s linear forwards;animation:loadFill 5s linear forwards}
+@-webkit-keyframes loadFill{to{width:100%}}
+@keyframes loadFill{to{width:100%}}
+#splash .ver{position:absolute;bottom:30px;left:0;right:0;font-size:11.5px;opacity:.6}
+.js-warn{border-radius:16px}
+</style>
+
+  <style data-hatch-cvm-bundle="" nonce=""></style>
+</head>
+<body>
+
+<!-- SPLASH: murni HTML/CSS, langsung tampil sebelum JS jalan. Ketuk untuk lewati. -->
+<div id="splash" role="button" aria-label="Lewati splash screen" style="display: none;">
+  <div class="logo">
+    <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg>
+  </div>
+  <h1>Catatan Keuangan</h1>
+  <div class="sub">Pemasukan · Pengeluaran · Tabungan · Wish List</div>
+  <div class="credit">Dibuat oleh<br><b>Aditia Hermawan</b></div>
+  <div class="tap">Ketuk di mana saja untuk masuk</div>
+  <div class="loadbar"><i></i></div>
+  <div class="ver">Versi PWA · siap jadi APK</div>
+</div>
+
+<!-- WIDGET (tampilan ringkas untuk layar utama) -->
+<section id="widgetView">
+  <div class="small muted">Saldo saat ini</div>
+  <div class="w-saldo" id="wSaldo">Rp 0</div>
+  <div class="small" style="margin-top:8px">Masuk bulan ini: <b id="wIn">Rp 0</b></div>
+  <div class="small">Keluar bulan ini: <b id="wOut">Rp 0</b></div>
+</section>
+
+<div id="app" style="display: block;">
+  <div class="layout">
+    <nav class="sidebar" id="sidebarNav"><div class="brand">Catatan Keuangan</div><button type="button" class="navbtn" data-nav="home"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path></svg><span>Beranda</span></button><button type="button" class="navbtn" data-nav="tx"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg><span>Transaksi</span></button><button type="button" class="navbtn" data-nav="save"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 1 3 2 4-1 .7-1.3 2.2-.5 3 .5.6 1.7.5 2.5-.2 1 .6 2.4 1 4 1 4.5 0 7-2.5 7-6 0-1.5-.5-2.7-1-3.5.5-.6.5-1.5-.5-2.5C18.5 6 19 5.5 19 5z"></path><circle cx="9" cy="10" r="1" fill="currentColor"></circle></svg><span>Tabungan</span></button><button type="button" class="navbtn" data-nav="wish"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"></path></svg><span>Wish List</span></button><button type="button" class="navbtn" data-nav="budget"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M7 15v3M12 10v8M17 6v12"></path></svg><span>Anggaran</span></button><button type="button" class="navbtn" data-nav="settings"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.4 1z"></path></svg><span>Pengaturan</span></button><button type="button" class="navbtn active" data-nav="apk"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M11 18h2"></path></svg><span>Panduan PWA</span></button></nav>
+    <main class="main">
+      <header class="appbar">
+        <div class="avatar" aria-hidden="true">AH</div>
+        <div class="appbar-tx"><div class="appbar-hi">Selamat datang,</div><div class="appbar-name">Aditia Hermawan</div></div>
+        <button type="button" class="icon-btn" data-nav="settings" aria-label="Buka Pengaturan"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.4 1z"></path></svg></button>
+      </header>
+
+
+      <div class="js-warn" role="alert"><b>Aplikasi belum berjalan di browser ini.</b><br>Browser atau WebView di HP Anda kemungkinan sudah terlalu lama. Perbarui <b>Android System WebView</b> dan <b>Google Chrome</b> di Play Store, lalu buka lagi halaman ini — atau buka lewat Chrome terbaru.</div>
+
+      <!-- ============ BERANDA ============ -->
+      <section class="view" id="view-home">
+        <h1>Beranda</h1>
+        <p class="muted small" id="homeDate">Hari ini: 6 Desember 2026</p>
+        <div class="card saldo-card">
+          <div class="muted">Saldo saat ini</div>
+          <div class="saldo-big" id="saldoBig">Rp 0</div>
+          <div class="row2">
+            <div><div class="lbl">Pemasukan bulan ini</div><div class="val" id="monthIn">Rp 0</div></div>
+            <div><div class="lbl">Pengeluaran bulan ini</div><div class="val" id="monthOut">Rp 0</div></div>
+          </div>
+        </div>
+        <div class="quick-actions">
+          <button type="button" class="qa" data-nav="tx"><span class="qa-ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span>Transaksi</button>
+          <button type="button" class="qa" data-nav="save"><span class="qa-ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 1 3 2 4-1 .7-1.3 2.2-.5 3 .5.6 1.7.5 2.5-.2 1 .6 2.4 1 4 1 4.5 0 7-2.5 7-6 0-1.5-.5-2.7-1-3.5.5-.6.5-1.5-.5-2.5C18.5 6 19 5.5 19 5z"></path><circle cx="9" cy="10" r="1" fill="currentColor"></circle></svg></span>Tabungan</button>
+          <button type="button" class="qa" data-nav="wish"><span class="qa-ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"></path></svg></span>Wish List</button>
+          <button type="button" class="qa" data-nav="budget"><span class="qa-ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M7 15v3M12 10v8M17 6v12"></path></svg></span>Anggaran</button>
+        </div>
+        <div class="card">
+          <h2 id="surplusTitle">Ringkasan bulan ini</h2>
+          <p id="surplusText" class="muted">Belum ada transaksi bulan ini. Tambahkan transaksi pertama Anda untuk melihat ringkasannya di sini.</p>
+          <button class="btn" id="btnQuickAdd" style="margin-top:6px">+ Tambah Transaksi</button>
+        </div>
+        <div class="card" id="installCard" style="">
+          <h2>Pasang sebagai aplikasi</h2>
+          <p class="small muted">Aplikasi ini sudah siap dipasang (PWA): dapat ikon sendiri di layar utama, terbuka layar penuh seperti aplikasi, dan tetap bisa dibuka saat offline.</p>
+          <button class="btn" id="btnInstall" style="margin-top:8px">Install Aplikasi</button>
+          <p class="small muted" id="installHint" style="margin-top:8px">Kalau jendela install tidak muncul, buka menu Chrome (titik tiga) lalu pilih "Tambahkan ke Layar Utama" / "Install aplikasi".</p>
+        </div>
+        <div class="card">
+          <h2>Arus kas 6 bulan terakhir</h2>
+          <div id="chartWrap"><p class="muted small">Belum ada data untuk ditampilkan.</p></div>
+          <div class="legend"><span><span class="dot" style="background:var(--income)"></span>Pemasukan</span><span><span class="dot" style="background:var(--expense)"></span>Pengeluaran</span></div>
+        </div>
+        <div class="card">
+          <h2>Pengeluaran per kategori (bulan ini)</h2>
+          <div id="catBreakdown"><p class="muted small">Belum ada pengeluaran bulan ini.</p></div>
+        </div>
+      </section>
+
+      <!-- ============ TRANSAKSI ============ -->
+      <section class="view" id="view-tx">
+        <h1>Transaksi</h1>
+        <p class="muted small">Semua pemasukan dan pengeluaran Anda.</p>
+        <div class="card">
+          <h2 id="txFormTitle">Tambah transaksi</h2>
+          <form id="txForm">
+            <input type="hidden" id="txId">
+            <label for="txType">Jenis</label>
+            <select id="txType"><option value="expense">Pengeluaran</option><option value="income">Pemasukan</option></select>
+            <label for="txAmount">Jumlah (Rp)</label>
+            <input type="number" id="txAmount" min="1" step="any" inputmode="numeric" placeholder="cth. 50000" required="">
+            <label for="txCategory">Kategori</label>
+            <select id="txCategory"><option value="Makanan">Makanan</option><option value="Transportasi">Transportasi</option><option value="Belanja">Belanja</option><option value="Tagihan">Tagihan</option><option value="Kesehatan">Kesehatan</option><option value="Hiburan">Hiburan</option><option value="Pendidikan">Pendidikan</option><option value="Lainnya">Lainnya</option></select>
+            <label for="txDate">Tanggal</label>
+            <input type="date" id="txDate" required="">
+            <label for="txNote">Catatan</label>
+            <input type="text" id="txNote" placeholder="cth. Belanja di pasar" maxlength="120">
+            <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+              <button type="submit" class="btn" style="flex:1">Simpan Transaksi</button>
+              <button type="button" class="btn secondary" id="txCancelEdit" style="display:none">Batal Edit</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Riwayat</h2>
+          <label for="txSearch">Cari catatan atau kategori</label>
+          <input type="text" id="txSearch" placeholder="Ketik untuk mencari...">
+          <div class="grid2">
+            <div><label for="txFilterType">Jenis</label>
+              <select id="txFilterType"><option value="">Semua</option><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select></div>
+            <div><label for="txFilterCat">Kategori</label>
+              <select id="txFilterCat"><option value="">Semua kategori</option><option value="Makanan">Makanan</option><option value="Transportasi">Transportasi</option><option value="Belanja">Belanja</option><option value="Tagihan">Tagihan</option><option value="Kesehatan">Kesehatan</option><option value="Hiburan">Hiburan</option><option value="Pendidikan">Pendidikan</option><option value="Lainnya">Lainnya</option><option value="Gaji">Gaji</option><option value="Usaha">Usaha</option><option value="Investasi">Investasi</option><option value="Bonus">Bonus</option></select></div>
+          </div>
+          <div id="txList"><div class="empty" style="margin-top:14px"><b>Belum ada transaksi</b>Transaksi yang cocok dengan filter akan muncul di sini. Tambahkan lewat formulir di atas.</div></div>
+        </div>
+      </section>
+
+      <!-- ============ TABUNGAN ============ -->
+      <section class="view" id="view-save">
+        <h1>Tabungan</h1>
+        <p class="muted small">Target menabung dengan progres yang bisa dipantau.</p>
+        <div class="card">
+          <h2 id="svFormTitle">Buat target tabungan</h2>
+          <form id="svForm">
+            <input type="hidden" id="svId">
+            <label for="svName">Nama target</label>
+            <input type="text" id="svName" placeholder="cth. Dana darurat" maxlength="80" required="">
+            <label for="svTarget">Target (Rp)</label>
+            <input type="number" id="svTarget" min="1" step="any" inputmode="numeric" placeholder="cth. 5000000" required="">
+            <label for="svStart">Sudah terkumpul (Rp)</label>
+            <input type="number" id="svStart" min="0" step="any" inputmode="numeric" placeholder="0">
+            <label for="svDeadline">Deadline (opsional)</label>
+            <input type="date" id="svDeadline">
+            <label for="svColor">Warna label</label>
+            <select id="svColor">
+              <option value="#0f766e">Hijau toska</option><option value="#2563eb">Biru</option>
+              <option value="#d97706">Oranye</option><option value="#db2777">Merah muda</option>
+              <option value="#7c3aed">Ungu</option><option value="#475569">Abu-abu</option>
+            </select>
+            <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+              <button type="submit" class="btn" style="flex:1">Simpan Target</button>
+              <button type="button" class="btn secondary" id="svCancelEdit" style="display:none">Batal Edit</button>
+            </div>
+          </form>
+        </div>
+        <div id="svList"><div class="empty"><b>Belum ada target tabungan</b>Buat target pertama Anda lewat formulir di atas, misalnya dana darurat atau liburan.</div></div>
+      </section>
+
+      <!-- ============ WISH LIST ============ -->
+      <section class="view" id="view-wish">
+        <h1>Wish List</h1>
+        <p class="muted small">Daftar barang impian dan progres menabungnya.</p>
+        <div class="card">
+          <h2 id="wlFormTitle">Tambah wish list</h2>
+          <form id="wlForm">
+            <input type="hidden" id="wlId">
+            <label for="wlName">Nama barang</label>
+            <input type="text" id="wlName" placeholder="cth. Sepatu lari" maxlength="80" required="">
+            <label for="wlPrice">Harga target (Rp)</label>
+            <input type="number" id="wlPrice" min="1" step="any" inputmode="numeric" placeholder="cth. 750000" required="">
+            <label for="wlSaved">Sudah ditabung (Rp)</label>
+            <input type="number" id="wlSaved" min="0" step="any" inputmode="numeric" placeholder="0">
+            <label for="wlPriority">Prioritas</label>
+            <select id="wlPriority"><option value="Tinggi">Tinggi</option><option value="Sedang" selected="">Sedang</option><option value="Rendah">Rendah</option></select>
+            <label for="wlLink">Link produk (opsional)</label>
+            <input type="url" id="wlLink" placeholder="https://...">
+            <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+              <button type="submit" class="btn" style="flex:1">Simpan Wish List</button>
+              <button type="button" class="btn secondary" id="wlCancelEdit" style="display:none">Batal Edit</button>
+            </div>
+          </form>
+        </div>
+        <div id="wlList"><div class="empty"><b>Wish list masih kosong</b>Tambahkan barang impian Anda lewat formulir di atas dan mulai menabung untuknya.</div></div>
+      </section>
+
+      <!-- ============ ANGGARAN ============ -->
+      <section class="view" id="view-budget">
+        <h1>Anggaran</h1>
+        <p class="muted small">Batas pengeluaran per kategori setiap bulan.</p>
+        <div class="card">
+          <h2 id="bgFormTitle">Buat anggaran</h2>
+          <form id="bgForm">
+            <input type="hidden" id="bgId">
+            <label for="bgMonth">Bulan</label>
+            <input type="month" id="bgMonth" required="">
+            <label for="bgCategory">Kategori pengeluaran</label>
+            <select id="bgCategory"><option value="Makanan">Makanan</option><option value="Transportasi">Transportasi</option><option value="Belanja">Belanja</option><option value="Tagihan">Tagihan</option><option value="Kesehatan">Kesehatan</option><option value="Hiburan">Hiburan</option><option value="Pendidikan">Pendidikan</option><option value="Lainnya">Lainnya</option></select>
+            <label for="bgLimit">Batas (Rp)</label>
+            <input type="number" id="bgLimit" min="1" step="any" inputmode="numeric" placeholder="cth. 1000000" required="">
+            <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+              <button type="submit" class="btn" style="flex:1">Simpan Anggaran</button>
+              <button type="button" class="btn secondary" id="bgCancelEdit" style="display:none">Batal Edit</button>
+            </div>
+          </form>
+        </div>
+        <div id="bgList"><div class="empty"><b>Belum ada anggaran</b>Buat batas pengeluaran per kategori per bulan lewat formulir di atas.</div></div>
+      </section>
+
+      <!-- ============ PENGATURAN ============ -->
+      <section class="view" id="view-settings">
+        <h1>Pengaturan &amp; Backup</h1>
+        <p class="muted small">Data tersimpan di perangkat ini (localStorage browser / aplikasi).</p>
+        <div class="card">
+          <h2>Backup data</h2>
+          <p class="small muted">Export data Anda ke file JSON supaya aman, dan import kembali kapan pun di perangkat ini atau perangkat lain.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+            <button class="btn" id="btnExport">Export JSON</button>
+            <label for="importFile" class="btn secondary" style="display:inline-flex;align-items:center;margin:0;cursor:pointer;min-height:44px">Import JSON</label>
+            <input type="file" id="importFile" accept=".json,application/json" style="display:none">
+          </div>
+        </div>
+        <div class="card">
+          <h2>Hapus semua data</h2>
+          <p class="small muted">Menghapus seluruh transaksi, tabungan, wish list, dan anggaran dari perangkat ini. Sebaiknya export dulu sebelum menghapus.</p>
+          <button class="btn danger" id="btnReset" style="margin-top:8px">Reset Semua Data</button>
+        </div>
+        <div class="card">
+          <h2>Aplikasi (PWA)</h2>
+          <p class="small muted" id="pwaStatus">Memeriksa status PWA...</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+            <button class="btn" id="btnInstall2">Install Aplikasi</button>
+            <button class="btn secondary active" data-nav="apk">Panduan PWABuilder</button>
+          </div>
+          <p class="small muted" style="margin-top:8px">Kalau tombol install tidak memunculkan apa pun, buka menu Chrome (titik tiga) lalu pilih <b>Tambahkan ke Layar Utama</b> / <b>Install aplikasi</b>.</p>
+        </div>
+        <div class="card">
+          <h2>Tentang</h2>
+          <p class="small">Aplikasi Pencatatan Keuangan — versi PWA.<br>Dibuat oleh <b>Aditia Hermawan</b>.</p>
+        </div>
+      </section>
+
+      <!-- ============ PANDUAN PWA & APK ============ -->
+      <section class="view active" id="view-apk">
+        <h1>Panduan PWA &amp; APK</h1>
+        <p class="muted small">Aplikasi ini sudah disiapkan sebagai PWA (Progressive Web App) lengkap — ada manifest, service worker, dan ikon — supaya bisa dibungkus jadi paket Android lewat PWABuilder, semua dari HP.</p>
+
+        <div class="card">
+          <h2>Status kesiapan PWA</h2>
+          <p class="small" style="margin-bottom:4px"><b style="color:var(--income)">✓</b> Web App Manifest — nama, ikon, warna tema, mode standalone</p>
+          <p class="small" style="margin-bottom:4px"><b style="color:var(--income)">✓</b> Service Worker — aplikasi tersimpan di cache dan bisa dibuka offline</p>
+          <p class="small" style="margin-bottom:4px"><b style="color:var(--income)">✓</b> Ikon 192 &amp; 512 px + ikon maskable untuk layar utama Android</p>
+          <p class="small" style="margin-bottom:4px"><b style="color:var(--income)">✓</b> Tombol Install Aplikasi di Beranda &amp; Pengaturan</p>
+          <p class="small" style="margin-bottom:0"><b style="color:var(--warn)">●</b> Satu syarat dari PWABuilder: aplikasi harus bisa dibuka dari <b>alamat publik HTTPS</b>. Halaman di dalam Muse ini belum publik, jadi file-file PWA di bawah perlu di-host dulu (langkah 1) sebelum alamatnya ditempel ke PWABuilder.</p>
+          <p class="small muted" id="pwaStatus2" style="margin-top:10px">Memeriksa service worker di perangkat ini...</p>
+        </div>
+
+        <div class="card">
+          <h2>1. Download file PWA</h2>
+          <p class="small">Unduh semua file ini. Susunan foldernya penting: <span class="kbd">sw.js</span> sejajar dengan <span class="kbd">index.html</span> di folder utama, sedangkan manifest dan ikon-ikon masuk ke folder <span class="kbd">assets</span>.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+            <button class="btn small-btn" data-dl="index">Download index.html</button>
+            <button class="btn small-btn" data-dl="sw">Download sw.js</button>
+            <button class="btn secondary small-btn" data-dl="manifest">Download manifest.webmanifest</button>
+            <a class="btn secondary small-btn" href="assets/icon-192.png" download="icon-192.png" style="display:inline-flex;align-items:center;text-decoration:none">Download icon-192.png</a>
+            <a class="btn secondary small-btn" href="assets/icon-512.png" download="icon-512.png" style="display:inline-flex;align-items:center;text-decoration:none">Download icon-512.png</a>
+            <a class="btn secondary small-btn" href="assets/icon-maskable-512.png" download="icon-maskable-512.png" style="display:inline-flex;align-items:center;text-decoration:none">Download icon-maskable-512.png</a>
+            <a class="btn secondary small-btn" href="assets/icon-maskable-192.png" download="icon-maskable-192.png" style="display:inline-flex;align-items:center;text-decoration:none">Download icon-maskable-192.png</a>
+            <a class="btn secondary small-btn" href="assets/apple-touch-icon.png" download="apple-touch-icon.png" style="display:inline-flex;align-items:center;text-decoration:none">Download apple-touch-icon.png</a>
+          </div>
+          <h3 style="margin-top:16px">Isi manifest.webmanifest</h3>
+          <pre id="codeManifest">{"background_color":"#f4f6f5","categories":["finance","productivity"],"description":"Aplikasi pencatatan keuangan pribadi: pemasukan, pengeluaran, tabungan, wish list, dan anggaran bulanan. Dibuat oleh Aditia Hermawan.","dir":"ltr","display":"standalone","icons":[{"purpose":"any","sizes":"192x192","src":"icon-192.png","type":"image/png"},{"purpose":"any","sizes":"512x512","src":"icon-512.png","type":"image/png"},{"purpose":"maskable","sizes":"192x192","src":"icon-maskable-192.png","type":"image/png"},{"purpose":"maskable","sizes":"512x512","src":"icon-maskable-512.png","type":"image/png"}],"id":"../index.html","lang":"id","name":"Catatan Keuangan","orientation":"portrait","scope":"../","short_name":"Catatan Keuangan","shortcuts":[{"name":"Tambah Transaksi","short_name":"Transaksi","url":"../index.html"},{"name":"Tabungan","short_name":"Tabungan","url":"../index.html"}],"start_url":"../index.html","theme_color":"#0f766e"}</pre>
+          <h3 style="margin-top:14px">Isi sw.js (service worker)</h3>
+          <pre id="codeSw">/* Service Worker — Catatan Keuangan (PWA)
+   File ini tinggal di folder assets/. Saat aplikasi di-host sendiri
+   (mis. GitHub Pages untuk PWABuilder), salin file ini juga ke folder
+   utama di samping index.html dengan nama sw.js — service worker harus
+   berada di folder utama agar bisa mengontrol halaman index.html. */
+var CACHE_NAME = 'catatan-keuangan-v1';
+
+function appRoot() {
+  var scope = self.registration.scope; // URL folder yang dikontrol SW ini
+  if (scope.slice(-8) === '/assets/') return scope.slice(0, scope.length - 7);
+  return scope;
+}
+
+self.addEventListener('install', function (event) {
+  var root = appRoot();
+  var core = [
+    root,
+    root + 'index.html',
+    root + 'assets/manifest.webmanifest',
+    root + 'assets/icon-192.png',
+    root + 'assets/icon-512.png',
+    root + 'assets/icon-maskable-512.png',
+    root + 'assets/apple-touch-icon.png'
+  ];
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(function (cache) {
+      // Tambah satu per satu: satu file gagal tidak menggagalkan install.
+      var jobs = [];
+      for (var i = 0; i &lt; core.length; i++) {
+        jobs.push(cache.add(core[i]).catch(function () {}));
+      }
+      return Promise.all(jobs);
+    }).then(function () { return self.skipWaiting(); })
+  );
+});
+
+self.addEventListener('activate', function (event) {
+  event.waitUntil(
+    caches.keys().then(function (keys) {
+      var jobs = [];
+      for (var i = 0; i &lt; keys.length; i++) {
+        if (keys[i] !== CACHE_NAME) jobs.push(caches.delete(keys[i]));
+      }
+      return Promise.all(jobs);
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+
+self.addEventListener('fetch', function (event) {
+  var req = event.request;
+  if (req.method !== 'GET') return;
+  // Navigasi halaman: utamakan jaringan (data/versi terbaru), fallback cache saat offline.
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      fetch(req).then(function (res) {
+        var copy = res.clone();
+        caches.open(CACHE_NAME).then(function (cache) { cache.put(req, copy); });
+        return res;
+      }).catch(function () {
+        return caches.match(req).then(function (hit) {
+          return hit || caches.match(appRoot() + 'index.html');
+        });
+      })
+    );
+    return;
+  }
+  // Aset lain: utamakan cache, perbarui di latar belakang.
+  event.respondWith(
+    caches.match(req).then(function (hit) {
+      var network = fetch(req).then(function (res) {
+        if (res &amp;&amp; res.status === 200) {
+          var copy = res.clone();
+          caches.open(CACHE_NAME).then(function (cache) { cache.put(req, copy); });
+        }
+        return res;
+      }).catch(function () { return hit; });
+      return hit || network;
+    })
+  );
+});
+</pre>
+        </div>
+
+        <div class="card">
+          <h2>2. Host gratis di GitHub Pages</h2>
+          <div class="step"><div class="n">1</div><div>Buka <b>github.com</b> di Chrome HP, login, lalu buat akun dulu kalau belum punya (gratis).</div></div>
+          <div class="step"><div class="n">2</div><div>Ketuk menu <b>+</b> → <b>New repository</b>. Isi nama repo, contoh: <span class="kbd">catatan-keuangan</span>. Pilih <b>Public</b>, lalu <b>Create repository</b>.</div></div>
+          <div class="step"><div class="n">3</div><div>Di halaman repo, ketuk <b>uploading an existing file</b>, lalu upload <span class="kbd">index.html</span> dan <span class="kbd">sw.js</span>. Ketuk <b>Commit changes</b>.</div></div>
+          <div class="step"><div class="n">4</div><div>Buat folder assets: ketuk <b>Add file → Create new file</b>, ketik nama file persis: <span class="kbd">assets/manifest.webmanifest</span> (GitHub otomatis membuat foldernya), tempel isi manifest dari langkah 1, lalu <b>Commit changes</b>. Ulangi cara yang sama untuk meng-upload keempat ikon PNG dan <span class="kbd">apple-touch-icon.png</span> ke folder <span class="kbd">assets</span> (upload file lewat <b>Add file → Upload files</b>).</div></div>
+          <div class="step"><div class="n">5</div><div>Aktifkan Pages: buka <b>Settings → Pages</b> di repo, pada bagian <b>Branch</b> pilih <span class="kbd">main</span> dan folder <span class="kbd">/ (root)</span>, lalu <b>Save</b>. Tunggu 1–2 menit, alamat aplikasi Anda muncul di sana, bentuknya: <span class="kbd">https://username.github.io/catatan-keuangan/</span></div></div>
+          <div class="step"><div class="n">6</div><div>Buka alamat itu di Chrome untuk memastikan aplikasi tampil. Alamat inilah yang dipakai di PWABuilder.</div></div>
+        </div>
+
+        <div class="card">
+          <h2>3. Buat paket Android di PWABuilder</h2>
+          <div class="step"><div class="n">1</div><div>Buka <b>pwabuilder.com</b> di Chrome HP, tempel alamat GitHub Pages dari langkah 2, lalu ketuk <b>Start</b>.</div></div>
+          <div class="step"><div class="n">2</div><div>PWABuilder memeriksa manifest, service worker, dan ikon. Ketiga bagian itu seharusnya lolos karena file-nya sudah disiapkan di aplikasi ini. Kalau ada yang ditandai merah, periksa lagi susunan folder di GitHub (terutama <span class="kbd">sw.js</span> harus di folder utama, sejajar <span class="kbd">index.html</span>).</div></div>
+          <div class="step"><div class="n">3</div><div>Ketuk <b>Package For Stores</b> → pilih <b>Android</b> → isi nama aplikasi <b>Catatan Keuangan</b> dan package ID, contoh: <span class="kbd">id.aditiahermawan.catatan.keuangan</span> → ketuk <b>Generate Package</b>.</div></div>
+          <div class="step"><div class="n">4</div><div>Download paketnya (file ZIP). Di dalamnya ada file <span class="kbd">.aab</span> untuk Play Store dan <span class="kbd">.apk</span> yang bisa langsung diinstall, lengkap dengan kunci penanda tangan (signing key) — simpan file kunci itu baik-baik, karena dibutuhkan setiap kali Anda memperbarui aplikasi di Play Store.</div></div>
+          <div class="step"><div class="n">5</div><div>Untuk coba langsung di HP: ekstrak ZIP, buka file APK-nya, izinkan <b>install dari sumber tidak dikenal</b> bila diminta, lalu install.</div></div>
+        </div>
+
+        <div class="card">
+          <h2>4. Cara paling cepat: pasang tanpa APK</h2>
+          <p class="small">Selama menunggu proses PWABuilder, PWA ini sudah bisa dipasang langsung: buka alamat GitHub Pages-nya (atau halaman ini) di Chrome, ketuk tombol <b>Install Aplikasi</b> di Beranda, atau buka menu Chrome (titik tiga) → <b>Tambahkan ke Layar Utama</b>. Ikon Catatan Keuangan muncul di HP dan terbuka layar penuh seperti aplikasi, tanpa file APK.</p>
+        </div>
+
+        <div class="card">
+          <h2>Alternatif: APK lewat Capacitor + GitHub</h2>
+          <p class="small muted">Cara lama tetap tersedia bila Anda lebih suka APK hasil build Gradle. Yang membangun APK adalah server GitHub (GitHub Actions), bukan HP Anda.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+            <button class="btn secondary small-btn" data-dl="package">Download package.json</button>
+            <button class="btn secondary small-btn" data-dl="capacitor">Download capacitor.config.json</button>
+            <button class="btn secondary small-btn" data-dl="workflow">Download build-apk.yml</button>
+            <button class="btn secondary small-btn" data-dl="readme">Download README.md</button>
+          </div>
+          <h3 style="margin-top:16px">package.json</h3>
+          <pre id="codePackage">{
+  "name": "catatan-keuangan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplikasi Pencatatan Keuangan - versi statis untuk dibungkus Capacitor",
+  "scripts": {
+    "build": "echo versi statis, tidak perlu build"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0"
+  }
+}</pre>
+          <h3 style="margin-top:14px">capacitor.config.json</h3>
+          <pre id="codeCapacitor">{
+  "appId": "id.aditiahermawan.catatan.keuangan",
+  "appName": "Catatan Keuangan",
+  "webDir": "www"
+}</pre>
+          <h3 style="margin-top:14px">.github/workflows/build-apk.yml</h3>
+          <pre id="codeWorkflow">name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout kode
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Siapkan Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install dependensi
+        run: npm install
+
+      - name: Siapkan folder www
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+          if [ -d assets ]; then cp -r assets www/assets; fi
+          if [ -f sw.js ]; then cp sw.js www/sw.js; fi
+          ls -la www
+          test -f www/index.html
+
+      - name: Tambah platform Android
+        run: npx cap add android
+
+      - name: Siapkan folder www sebelum sync
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+          if [ -d assets ]; then cp -r assets www/assets; fi
+          if [ -f sw.js ]; then cp sw.js www/sw.js; fi
+          ls -la www
+          test -f www/index.html
+          echo "Folder www siap untuk sync:"
+          ls -lh www/index.html
+
+      - name: Sync web ke Android
+        run: npx cap sync android
+
+      - name: Build APK debug
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk</pre>
+          <div class="warnbox" style="margin-top:12px"><b>Perbaikan error copy / update &amp; sync Android:</b> versi lama memakai <span class="kbd">"webDir": "."</span> — nilai titik itu ditolak Capacitor (<i>"." is not a valid value for webDir</i>), sehingga langkah <i>copy android</i> gagal dan <i>update android</i> ikut gagal dengan <i>ENOENT capacitor.plugins.json</i>. Setelah itu muncul error lanjutan di langkah <i>Sync web ke Android</i>: <i>Could not find the web assets directory: ./www</i> — karena folder <span class="kbd">www</span> hanya disiapkan sebelum <span class="kbd">npx cap add android</span>, tapi tidak dicek lagi sebelum sync. Versi di halaman ini sudah diperbaiki: <span class="kbd">"webDir": "www"</span>, opsi lama <span class="kbd">bundledWebRuntime</span> dihapus, dan workflow kini punya langkah <b>Siapkan folder www</b> di <b>dua tempat</b> — sebelum <span class="kbd">npx cap add android</span> <b>dan</b> langkah terpisah <b>Siapkan folder www sebelum sync</b> tepat sebelum <span class="kbd">npx cap sync android</span>. Keduanya membuat folder <span class="kbd">www</span> otomatis, menyalin <span class="kbd">index.html</span> (dan folder <span class="kbd">assets</span> bila ada) ke dalamnya, lalu memverifikasi <span class="kbd">www/index.html</span> benar-benar ada. Anda <b>tidak</b> perlu membuat folder www sendiri di repo.</div>
+          <h3 style="margin-top:16px">Perbaiki repo yang sudah terlanjur gagal (contoh: Tabunganku)</h3>
+          <div class="step"><div class="n">1</div><div>Download <b>kedua</b> file baru dari tombol di atas: <span class="kbd">capacitor.config.json</span> dan <span class="kbd">build-apk.yml</span>. Mengganti salah satunya saja tidak cukup — config lama + workflow baru (atau sebaliknya) tetap gagal.</div></div>
+          <div class="step"><div class="n">2</div><div>Ganti <span class="kbd">capacitor.config.json</span> di <b>folder utama</b> repo dengan file baru (isinya harus <span class="kbd">"webDir": "www"</span>). Pastikan file ini <b>tidak</b> berada di dalam <span class="kbd">.github/workflows/</span>.</div></div>
+          <div class="step"><div class="n">3</div><div>Ganti <span class="kbd">build-apk.yml</span> di folder <span class="kbd">.github/workflows/</span> dengan file baru. Cek isinya harus ada <b>dua</b> langkah persiapan www: <b>Siapkan folder www</b> sebelum <span class="kbd">npx cap add android</span> <b>dan</b> <b>Siapkan folder www sebelum sync</b> tepat sebelum <span class="kbd">npx cap sync android</span>. Kalau hanya ada satu, itu file lama — download ulang dari tombol di atas. Hanya file ini yang boleh ada di folder workflows — <span class="kbd">package.json</span>, <span class="kbd">capacitor.config.json</span>, dan <span class="kbd">index.html</span> semuanya di folder utama.</div></div>
+          <div class="step"><div class="n">4</div><div>Commit kedua file itu. GitHub Actions akan jalan lagi sendiri — buka tab <b>Actions</b>, pastikan langkah <b>Sync web ke Android</b> sekarang hijau (tidak lagi error <i>Could not find the web assets directory: ./www</i>), tunggu build selesai hijau, lalu download artifact <b>app-debug</b> berisi <span class="kbd">app-debug.apk</span>.</div></div>
+          <p class="small muted">Untuk repo baru: upload <span class="kbd">index.html</span>, <span class="kbd">package.json</span>, dan <span class="kbd">capacitor.config.json</span> ke folder utama, dan <span class="kbd">build-apk.yml</span> ke folder <span class="kbd">.github/workflows/</span>, lalu buka tab <b>Actions</b>.</p>
+        </div>
+
+        <div class="card">
+          <h2>Catatan</h2>
+          <p class="small"><b>Data:</b> baik versi PWA maupun APK, data tetap tersimpan lokal di HP (localStorage), jadi rutinlah export JSON dari menu Pengaturan sebagai cadangan.</p>
+          <p class="small"><b>Memperbarui aplikasi:</b> cukup ganti file di GitHub — pengguna yang sudah memasang PWA otomatis mendapat versi baru saat online, tanpa install ulang.</p>
+        </div>
+      </section>
+
+      <!-- ============ LAINNYA ============ -->
+      <section class="view" id="view-more">
+        <h1>Lainnya</h1>
+        <p class="muted small">Menu tambahan aplikasi.</p>
+        <div class="menu-list">
+          <button type="button" class="menu-tile" data-nav="budget"><span class="mt-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M7 15v3M12 10v8M17 6v12"></path></svg></span><span class="mt-tx"><b>Anggaran</b><small>Batas pengeluaran per kategori per bulan</small></span><span class="mt-ch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span></button>
+          <button type="button" class="menu-tile" data-nav="settings"><span class="mt-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.4 1z"></path></svg></span><span class="mt-tx"><b>Pengaturan &amp; Backup</b><small>Export, import, dan reset data</small></span><span class="mt-ch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span></button>
+          <button type="button" class="menu-tile active" data-nav="apk"><span class="mt-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M11 18h2"></path></svg></span><span class="mt-tx"><b>Panduan PWA &amp; APK</b><small>Siapkan PWA dan buat paket Android lewat PWABuilder</small></span><span class="mt-ch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span></button>
+        </div>
+        <div class="card" style="text-align:center">
+          <p class="small" style="margin:0">Catatan Keuangan · versi statis<br>Dibuat oleh <b>Aditia Hermawan</b></p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <nav class="bottomnav" id="bottomNav"><button type="button" data-nav="home" class=""><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path></svg><span>Beranda</span></button><button type="button" data-nav="tx" class=""><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg><span>Transaksi</span></button><button type="button" data-nav="save" class=""><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 1 3 2 4-1 .7-1.3 2.2-.5 3 .5.6 1.7.5 2.5-.2 1 .6 2.4 1 4 1 4.5 0 7-2.5 7-6 0-1.5-.5-2.7-1-3.5.5-.6.5-1.5-.5-2.5C18.5 6 19 5.5 19 5z"></path><circle cx="9" cy="10" r="1" fill="currentColor"></circle></svg><span>Tabungan</span></button><button type="button" data-nav="wish" class=""><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"></path></svg><span>Wish List</span></button><button type="button" data-nav="more" class=" active"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg><span>Lainnya</span></button></nav>
+  <button type="button" class="fab" id="btnFab" aria-label="Tambah transaksi baru"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div>
+
+<!-- Modal konfirmasi -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h2 id="modalTitle">Konfirmasi</h2>
+    <p id="modalText" class="small"></p>
+    <div style="display:flex;gap:8px;margin-top:16px">
+      <button class="btn secondary" id="modalCancel" style="flex:1">Batal</button>
+      <button class="btn danger" id="modalOk" style="flex:1">Ya, Lanjutkan</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+
+<script data-hatch-cvm-bundle="" nonce="">(() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  function __accessProp(key) {
+    return this[key];
+  }
+  var __toCommonJS = (from) => {
+    var entry = (__moduleCache ??= new WeakMap).get(from), desc;
+    if (entry)
+      return entry;
+    entry = __defProp({}, "__esModule", { value: true });
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (var key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(entry, key))
+          __defProp(entry, key, {
+            get: __accessProp.bind(from, key),
+            enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+          });
+    }
+    __moduleCache.set(from, entry);
+    return entry;
+  };
+  var __moduleCache;
+
+  // src/prelude.ts
+  var exports_prelude = {};
+
+  // src/tunnel-url.ts
+  var B64_CHUNK = 32768;
+  function computeSelfBaseDir(selfHref) {
+    if (!selfHref)
+      return "";
+    let h = selfHref;
+    const hash = h.indexOf("#");
+    if (hash >= 0)
+      h = h.slice(0, hash);
+    const q = h.indexOf("?");
+    if (q >= 0)
+      h = h.slice(0, q);
+    const slash = h.lastIndexOf("/");
+    return slash >= 0 ? h.slice(0, slash + 1) : "";
+  }
+  function isSelfOriginUrl(u, selfBaseDir, selfHref, objectUrls) {
+    if (!selfBaseDir || !u.startsWith(selfBaseDir))
+      return false;
+    if (u === selfHref)
+      return false;
+    return !objectUrls.has(u);
+  }
+  function isExternalUrl(u, selfBaseDir, selfHref, objectUrls) {
+    if (!u)
+      return false;
+    if (u.startsWith("#"))
+      return true;
+    if (isSelfOriginUrl(u, selfBaseDir, selfHref, objectUrls))
+      return false;
+    if (u.startsWith("data:") || u.startsWith("blob:"))
+      return true;
+    if (u.startsWith("about:") || u.startsWith("javascript:"))
+      return true;
+    if (u.startsWith("//"))
+      return true;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(u)) {
+      return true;
+    }
+    return false;
+  }
+  function ownObjectUrl(scriptUrl, objectUrls) {
+    const href = typeof scriptUrl === "string" ? scriptUrl : scriptUrl instanceof URL ? scriptUrl.href : null;
+    return href !== null && href.startsWith("blob:") && objectUrls.has(href) ? href : null;
+  }
+  var WORKER_TUNNEL_SHIM = [
+    "self.__tunnel=self.__tunnel||{",
+    "fetch:function(){return self.fetch.apply(self,arguments)},",
+    "XHR:self.XMLHttpRequest,WebSocket:self.WebSocket,EventSource:self.EventSource,",
+    "Worker:self.Worker,import:function(s){return import(s)},",
+    "Image:function(w,h){return new Image(w,h)},",
+    "sendBeacon:function(){return false},",
+    "getStyle:function(x){if(x==null)return x;try{return x.style}catch(e){return undefined}},",
+    "setStyle:function(x,n,v){x.style[n]=v},",
+    "setUrlProp:function(x,n,v){x[n]=v;return v},",
+    "setAttr:function(x){return x.setAttribute.apply(x,[].slice.call(arguments,1))},",
+    "setAttrNS:function(x){return x.setAttributeNS.apply(x,[].slice.call(arguments,1))},",
+    "setInnerHTML:function(x,v,w){x[w||'innerHTML']=v},",
+    "setStyleText:function(x,v){x.textContent=v},",
+    "insertAdjacentHTML:function(x,p,v){return x.insertAdjacentHTML(p,v)},",
+    `_importMeta:{url:self.location.href}};
+`
+  ].join("");
+  function isWorkerScriptBlob(obj) {
+    return obj instanceof Blob && (obj.type === "" || /javascript|ecmascript/i.test(obj.type));
+  }
+  function workerScriptBlob(script) {
+    return new Blob([WORKER_TUNNEL_SHIM, script], { type: "text/javascript" });
+  }
+  function normalizeToRelPath(u, selfBaseDir) {
+    let s = u;
+    if (selfBaseDir && s.startsWith(selfBaseDir)) {
+      s = s.slice(selfBaseDir.length);
+    }
+    s = s.replace(/^\.\//, "");
+    s = s.replace(/^\/+/, "");
+    return s;
+  }
+  function blobRequestPath(cacheKey) {
+    if (!cacheKey.startsWith("blobs/"))
+      return cacheKey;
+    const query = cacheKey.indexOf("?");
+    return query < 0 ? cacheKey : cacheKey.slice(0, query);
+  }
+  function blobInner(base, NativeURL) {
+    if (base == null)
+      return null;
+    const s = typeof base === "string" ? base : base instanceof NativeURL ? base.href : String(base);
+    return s.startsWith("blob:") ? s.slice("blob:".length) : null;
+  }
+  var OPAQUE_BLOB_ORIGIN = "https://hatch-cvm-opaque.invalid";
+  function isAbsoluteUrlString(s, NativeURL) {
+    try {
+      new NativeURL(s);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  function resolveAgainstBlobBase(u, base, NativeURL) {
+    const inner = blobInner(base, NativeURL);
+    if (inner === null)
+      return null;
+    if (isAbsoluteUrlString(inner, NativeURL)) {
+      return new NativeURL("blob:" + new NativeURL(u, inner).href);
+    }
+    const slash = inner.indexOf("/");
+    const token = slash >= 0 ? inner.slice(0, slash) : inner;
+    const path = slash >= 0 ? inner.slice(slash) : "/";
+    const resolved = new NativeURL(u, OPAQUE_BLOB_ORIGIN + path);
+    return new NativeURL("blob:" + token + resolved.pathname + resolved.search + resolved.hash);
+  }
+  function resolveTunnelUrl(url, base, selfHref, NativeURL) {
+    const u = url == null ? "" : typeof url === "string" ? url : url instanceof NativeURL ? url.href : String(url);
+    const uAbsolute = /^[a-z][a-z0-9+.-]*:/i.test(u) || u.startsWith("//");
+    if (base !== undefined && base !== null && !uAbsolute) {
+      const viaBlob = resolveAgainstBlobBase(u, base, NativeURL);
+      if (viaBlob !== null)
+        return viaBlob;
+      return new NativeURL(u, base);
+    }
+    if (!uAbsolute && selfHref) {
+      const viaBlob = resolveAgainstBlobBase(u, selfHref, NativeURL);
+      if (viaBlob !== null)
+        return viaBlob;
+    }
+    return base === undefined ? new NativeURL(u) : new NativeURL(u, base);
+  }
+  function bytesToBase64(bytes) {
+    const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    let s = "";
+    for (let i = 0;i < u8.length; i += B64_CHUNK) {
+      s += String.fromCharCode.apply(null, Array.from(u8.subarray(i, i + B64_CHUNK)));
+    }
+    return btoa(s);
+  }
+  function base64ToBytes(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0;i < bin.length; i++)
+      out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function importMetaUrl(selfHref, selfBaseDir) {
+    return selfBaseDir ? `${selfBaseDir}assets/cvm-bundle.js` : selfHref;
+  }
+
+  // src/download-links.ts
+  function installDownloadLinks(fetchAsset, isExternalUrl, revokeDelayMs) {
+    document.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      const anchor = event.composedPath().find((node) => node instanceof HTMLAnchorElement);
+      if (!anchor?.hasAttribute("download"))
+        return;
+      const href = anchor.getAttribute("href");
+      if (!href || isExternalUrl(href))
+        return;
+      event.preventDefault();
+      const filename = anchor.download || resourceFilename(href);
+      (async () => {
+        const response = await fetchAsset(href);
+        if (!response.ok) {
+          throw new Error(`Artifact download failed: HTTP ${response.status}`);
+        }
+        const url = URL.createObjectURL(await response.blob());
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        link.hidden = true;
+        document.body.appendChild(link);
+        try {
+          link.click();
+        } finally {
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), revokeDelayMs);
+        }
+      })().catch((error) => reportError(error));
+    });
+  }
+  function resourceFilename(href) {
+    const path = new URL(href, document.baseURI).pathname;
+    const name = path.slice(path.lastIndexOf("/") + 1);
+    try {
+      return decodeURIComponent(name);
+    } catch {
+      return name;
+    }
+  }
+
+  // src/fragment-links.ts
+  function installFragmentLinks() {
+    if (!location.href.startsWith("blob:null/"))
+      return;
+    const NativeURL = URL;
+    const pushState = history.pushState.bind(history);
+    const replaceState = history.replaceState.bind(history);
+    window.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      const anchor = event.composedPath().find((node) => node instanceof HTMLAnchorElement);
+      if (!anchor || anchor.hasAttribute("download"))
+        return;
+      const targetName = anchor.getAttribute("target") ?? document.querySelector("base[target]")?.getAttribute("target") ?? "";
+      if (targetName !== "" && targetName.toLowerCase() !== "_self")
+        return;
+      const href = anchor.getAttribute("href");
+      if (!href?.startsWith("#"))
+        return;
+      const oldURL = location.href;
+      const nextURL = new NativeURL(href, oldURL);
+      event.preventDefault();
+      const changed = nextURL.href !== oldURL;
+      if (changed) {
+        pushState(null, "", nextURL.href);
+      } else {
+        replaceState(null, "", nextURL.href);
+      }
+      window.dispatchEvent(new PopStateEvent("popstate", { state: null }));
+      const target = fragmentTarget(nextURL.hash);
+      if (target) {
+        target.scrollIntoView();
+        if (target !== document.documentElement && (target instanceof HTMLElement || target instanceof SVGElement)) {
+          const hadTabIndex = target.hasAttribute("tabindex");
+          if (!hadTabIndex)
+            target.setAttribute("tabindex", "-1");
+          target.focus({ preventScroll: true });
+          if (!hadTabIndex)
+            target.removeAttribute("tabindex");
+        }
+      }
+      if (changed) {
+        queueMicrotask(() => window.dispatchEvent(new HashChangeEvent("hashchange", {
+          oldURL,
+          newURL: nextURL.href
+        })));
+      }
+    });
+  }
+  function fragmentTarget(hash) {
+    const bytes = hash.slice(1).replace(/%([0-9a-f]{2})/gi, (_match, hex) => String.fromCharCode(parseInt(hex, 16)));
+    const fragment = new TextDecoder().decode(Uint8Array.from(bytes, (byte) => byte.charCodeAt(0)));
+    if (fragment === "")
+      return document.documentElement;
+    const idTarget = document.getElementById(fragment);
+    if (idTarget)
+      return idTarget;
+    const namedTarget = Array.from(document.getElementsByName(fragment)).find((node) => node instanceof HTMLAnchorElement);
+    return namedTarget ?? (fragment.toLowerCase() === "top" ? document.documentElement : null);
+  }
+
+  // src/prelude.ts
+  (function installTunnel() {
+    installFragmentLinks();
+    let port = null;
+    let portReadyResolve = null;
+    const portReady = new Promise((res) => {
+      portReadyResolve = res;
+    });
+    const pending = new Map;
+    const openWs = new Map;
+    function newId() {
+      return Math.random().toString(36).slice(2) + "-" + Date.now().toString(36);
+    }
+    function bytesToB64(bytes) {
+      return bytesToBase64(bytes);
+    }
+    function b64ToBytes(b64) {
+      return base64ToBytes(b64);
+    }
+    async function httpReq(method, path, body, headers) {
+      const p = port ?? await portReady;
+      const id = newId();
+      const headerArr = [];
+      if (headers) {
+        const h = new Headers(headers);
+        h.forEach((v, k) => headerArr.push([k, v]));
+      }
+      let bodyB64 = "";
+      if (body != null && body !== "") {
+        let bytes;
+        if (typeof body === "string") {
+          bytes = new TextEncoder().encode(body);
+        } else if (body instanceof ArrayBuffer) {
+          bytes = new Uint8Array(body);
+        } else if (body instanceof Uint8Array) {
+          bytes = body;
+        } else if (body instanceof Blob) {
+          bytes = new Uint8Array(await body.arrayBuffer());
+        } else if (body instanceof FormData) {
+          const boundary = "----HatchBoundary" + Math.random().toString(36).slice(2);
+          let s = "";
+          for (const [k, v] of body.entries()) {
+            s += `--${boundary}\r
+Content-Disposition: form-data; name="${k}"`;
+            if (v instanceof File) {
+              s += `; filename="${v.name}"\r
+Content-Type: ${v.type || "application/octet-stream"}\r
+\r
+`;
+              const fb = new Uint8Array(await v.arrayBuffer());
+              s += new TextDecoder("latin1").decode(fb);
+            } else {
+              s += `\r
+\r
+${v}`;
+            }
+            s += `\r
+`;
+          }
+          s += `--${boundary}--\r
+`;
+          bytes = new TextEncoder().encode(s);
+          headerArr.push([
+            "content-type",
+            `multipart/form-data; boundary=${boundary}`
+          ]);
+        } else {
+          bytes = new TextEncoder().encode(String(body));
+        }
+        bodyB64 = bytesToB64(bytes);
+      }
+      return new Promise((resolve, reject) => {
+        pending.set(id, {
+          resolve: (msg) => {
+            if (msg.error) {
+              reject(new Error(msg.error.message ?? "tunnel error"));
+              return;
+            }
+            resolve({
+              status: msg.status,
+              headers: msg.headers,
+              bytes: msg.bodyB64 ? b64ToBytes(msg.bodyB64) : new Uint8Array(0)
+            });
+          },
+          reject
+        });
+        p.postMessage({
+          type: "http.req",
+          id,
+          method,
+          path,
+          headers: headerArr,
+          bodyB64
+        });
+      });
+    }
+    async function tunnelFetch(input, init) {
+      let urlStr;
+      let method = init?.method ?? "GET";
+      let headers = init?.headers;
+      let body = init?.body;
+      if (input instanceof Request) {
+        urlStr = input.url;
+        method = init?.method ?? input.method;
+        headers = init?.headers ?? input.headers;
+        if (body == null && input.body) {
+          body = await input.arrayBuffer();
+        }
+      } else {
+        urlStr = String(input);
+      }
+      if (isExternalUrl2(urlStr)) {
+        return originalFetch(input, init);
+      }
+      const relPath = normalizeToRelPath2(urlStr);
+      const r = await httpReq(method, relPath, body ?? null, headers);
+      const respHeaders = new Headers;
+      for (const [k, v] of r.headers ?? [])
+        respHeaders.set(k, v);
+      return new Response(r.bytes, {
+        status: r.status,
+        headers: respHeaders
+      });
+    }
+
+    class TunnelWebSocket extends EventTarget {
+      readyState = 0;
+      static CONNECTING = 0;
+      static OPEN = 1;
+      static CLOSING = 2;
+      static CLOSED = 3;
+      CONNECTING = 0;
+      OPEN = 1;
+      CLOSING = 2;
+      CLOSED = 3;
+      url;
+      binaryType = "blob";
+      bufferedAmount = 0;
+      protocol = "";
+      extensions = "";
+      onopen = null;
+      onmessage = null;
+      onclose = null;
+      onerror = null;
+      _id;
+      constructor(urlIn, _protocols) {
+        super();
+        const urlStr = String(urlIn);
+        this.url = urlStr;
+        this._id = newId();
+        openWs.set(this._id, this);
+        const path = normalizeToRelPath2(urlStr);
+        (async () => {
+          const p = port ?? await portReady;
+          p.postMessage({ type: "ws.open", id: this._id, path });
+        })();
+      }
+      _handle(msg) {
+        if (msg.type === "ws.opened") {
+          this.readyState = 1;
+          const ev = new Event("open");
+          this.onopen?.(ev);
+          this.dispatchEvent(ev);
+        } else if (msg.type === "ws.message") {
+          const bytes = msg.dataB64 ? b64ToBytes(msg.dataB64) : new Uint8Array(0);
+          let data;
+          if (msg.binary) {
+            data = this.binaryType === "arraybuffer" ? bytes.buffer : new Blob([bytes]);
+          } else {
+            data = new TextDecoder().decode(bytes);
+          }
+          const ev = new MessageEvent("message", { data });
+          this.onmessage?.(ev);
+          this.dispatchEvent(ev);
+        } else if (msg.type === "ws.closed") {
+          this.readyState = 3;
+          const ev = new CloseEvent("close", {
+            code: msg.code ?? 1000,
+            reason: msg.reason ?? ""
+          });
+          this.onclose?.(ev);
+          this.dispatchEvent(ev);
+          openWs.delete(this._id);
+        } else if (msg.type === "ws.error") {
+          const ev = new Event("error");
+          this.onerror?.(ev);
+          this.dispatchEvent(ev);
+        }
+      }
+      send(data) {
+        (async () => {
+          const p = port ?? await portReady;
+          let bytes;
+          let binary = false;
+          if (typeof data === "string") {
+            bytes = new TextEncoder().encode(data);
+          } else if (data instanceof Blob) {
+            bytes = new Uint8Array(await data.arrayBuffer());
+            binary = true;
+          } else if (data instanceof ArrayBuffer) {
+            bytes = new Uint8Array(data);
+            binary = true;
+          } else if (ArrayBuffer.isView(data)) {
+            bytes = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+            binary = true;
+          } else {
+            bytes = new TextEncoder().encode(String(data));
+          }
+          p.postMessage({
+            type: "ws.send",
+            id: this._id,
+            dataB64: bytesToB64(bytes),
+            binary
+          });
+        })();
+      }
+      close(code, reason) {
+        (async () => {
+          const p = port ?? await portReady;
+          p.postMessage({ type: "ws.close", id: this._id, code, reason });
+        })();
+      }
+      addEventListener(type, listener, options) {
+        super.addEventListener(type, listener, options);
+      }
+    }
+
+    class TunnelXHR extends EventTarget {
+      static UNSENT = 0;
+      static OPENED = 1;
+      static HEADERS_RECEIVED = 2;
+      static LOADING = 3;
+      static DONE = 4;
+      UNSENT = 0;
+      OPENED = 1;
+      HEADERS_RECEIVED = 2;
+      LOADING = 3;
+      DONE = 4;
+      readyState = 0;
+      status = 0;
+      statusText = "";
+      responseText = "";
+      response = null;
+      responseType = "";
+      responseURL = "";
+      withCredentials = false;
+      timeout = 0;
+      upload = new EventTarget;
+      onreadystatechange = null;
+      onload = null;
+      onerror = null;
+      onloadend = null;
+      onabort = null;
+      onprogress = null;
+      ontimeout = null;
+      _method = "GET";
+      _url = "";
+      _reqHeaders = [];
+      _respHeaders = [];
+      _aborted = false;
+      open(method, url) {
+        this._method = method;
+        this._url = url;
+        this.readyState = 1;
+        this.onreadystatechange?.();
+      }
+      setRequestHeader(name, value) {
+        this._reqHeaders.push([name, value]);
+      }
+      getAllResponseHeaders() {
+        return this._respHeaders.map(([k, v]) => `${k}: ${v}`).join(`\r
+`);
+      }
+      getResponseHeader(name) {
+        const lc = name.toLowerCase();
+        const hit = this._respHeaders.find(([k]) => k.toLowerCase() === lc);
+        return hit ? hit[1] : null;
+      }
+      abort() {
+        this._aborted = true;
+        this.readyState = 0;
+      }
+      send(body) {
+        if (isExternalUrl2(this._url)) {
+          const real = new originalXHR;
+          real.open(this._method, this._url);
+          for (const [k, v] of this._reqHeaders)
+            real.setRequestHeader(k, v);
+          real.onload = () => {
+            this.status = real.status;
+            this.responseText = real.responseText;
+            this.response = real.response;
+            this.readyState = 4;
+            this.onreadystatechange?.();
+            this.onload?.();
+            this.onloadend?.();
+            this.dispatchEvent(new Event("load"));
+          };
+          real.onerror = () => {
+            this.onerror?.();
+            this.dispatchEvent(new Event("error"));
+          };
+          real.send(body);
+          return;
+        }
+        const relPath = normalizeToRelPath2(this._url);
+        httpReq(this._method, relPath, body ?? null, this._reqHeaders).then((r) => {
+          if (this._aborted)
+            return;
+          this.status = r.status;
+          this._respHeaders = r.headers ?? [];
+          this.responseText = new TextDecoder().decode(r.bytes);
+          if (this.responseType === "arraybuffer") {
+            this.response = r.bytes.buffer;
+          } else if (this.responseType === "blob") {
+            this.response = new Blob([r.bytes]);
+          } else if (this.responseType === "json") {
+            try {
+              this.response = JSON.parse(this.responseText);
+            } catch {
+              this.response = null;
+            }
+          } else {
+            this.response = this.responseText;
+          }
+          this.readyState = 4;
+          this.onreadystatechange?.();
+          this.onload?.();
+          this.onloadend?.();
+          this.dispatchEvent(new Event("load"));
+        }, () => {
+          if (this._aborted)
+            return;
+          this.onerror?.();
+          this.dispatchEvent(new Event("error"));
+        });
+      }
+    }
+
+    class TunnelEventSource extends EventTarget {
+      static CONNECTING = 0;
+      static OPEN = 1;
+      static CLOSED = 2;
+      readyState = 0;
+      url;
+      withCredentials = false;
+      onopen = null;
+      onmessage = null;
+      onerror = null;
+      constructor(url) {
+        super();
+        this.url = String(url);
+        (async () => {
+          try {
+            const relPath = normalizeToRelPath2(this.url);
+            const r = await httpReq("GET", relPath, null, [
+              ["accept", "text/event-stream"]
+            ]);
+            this.readyState = 1;
+            this.onopen?.(new Event("open"));
+            const text = new TextDecoder().decode(r.bytes);
+            for (const block of text.split(/\n\n/)) {
+              const data = block.split(`
+`).filter((l) => l.startsWith("data:")).map((l) => l.slice(5).trim()).join(`
+`);
+              if (data) {
+                const ev = new MessageEvent("message", { data });
+                this.onmessage?.(ev);
+                this.dispatchEvent(ev);
+              }
+            }
+            this.readyState = 2;
+          } catch {
+            this.onerror?.(new Event("error"));
+          }
+        })();
+      }
+      close() {
+        this.readyState = 2;
+      }
+    }
+    const SELF_HREF = (() => {
+      try {
+        return globalThis.location?.href ?? "";
+      } catch {
+        return "";
+      }
+    })();
+    const SELF_BASE_DIR = computeSelfBaseDir(SELF_HREF);
+    const objectUrls = new Set;
+    const objectUrlScripts = new Map;
+    function isSelfOriginUrl2(u) {
+      return isSelfOriginUrl(u, SELF_BASE_DIR, SELF_HREF, objectUrls);
+    }
+    function isExternalUrl2(u) {
+      return isExternalUrl(u, SELF_BASE_DIR, SELF_HREF, objectUrls);
+    }
+    function normalizeToRelPath2(u) {
+      return normalizeToRelPath(u, SELF_BASE_DIR);
+    }
+    const URL_ATTRS = new Set([
+      "src",
+      "srcset",
+      "href",
+      "poster",
+      "action",
+      "formaction",
+      "data",
+      "background",
+      "cite",
+      "longdesc",
+      "usemap",
+      "manifest"
+    ]);
+    const URL_STYLE_PROPS = new Set([
+      "background",
+      "backgroundImage",
+      "background-image",
+      "borderImage",
+      "border-image",
+      "borderImageSource",
+      "border-image-source",
+      "listStyle",
+      "list-style",
+      "listStyleImage",
+      "list-style-image",
+      "cursor",
+      "mask",
+      "maskImage",
+      "mask-image",
+      "webkitMask",
+      "-webkit-mask",
+      "webkitMaskImage",
+      "-webkit-mask-image",
+      "content",
+      "src"
+    ]);
+    const __BLOB_CACHE_MAX = 256;
+    const __BLOB_REVOKE_DELAY_MS = 30000;
+    const blobCache = new Map;
+    const blobStats = {
+      created: 0,
+      revoked: 0,
+      hits: 0,
+      misses: 0,
+      inFlightRevokes: 0
+    };
+    function __evictIfOverCap() {
+      while (blobCache.size > __BLOB_CACHE_MAX) {
+        const oldestKey = blobCache.keys().next().value;
+        if (oldestKey === undefined)
+          break;
+        const ent = blobCache.get(oldestKey);
+        blobCache.delete(oldestKey);
+        blobStats.inFlightRevokes++;
+        const t = setTimeout(() => {
+          ent.url.then((u) => {
+            if (typeof u === "string" && u.startsWith("blob:")) {
+              try {
+                URL.revokeObjectURL(u);
+                blobStats.revoked++;
+              } catch {}
+            }
+          }).catch(() => {}).finally(() => {
+            blobStats.inFlightRevokes--;
+          });
+        }, __BLOB_REVOKE_DELAY_MS);
+        ent.pendingRevoke = t;
+      }
+    }
+    function resolveToBlobUrl(rel) {
+      if (isExternalUrl2(rel))
+        return Promise.resolve(rel);
+      const hashIdx = rel.indexOf("#");
+      const pathPart = hashIdx >= 0 ? rel.slice(0, hashIdx) : rel;
+      const frag = hashIdx >= 0 ? rel.slice(hashIdx) : "";
+      const key = normalizeToRelPath2(pathPart);
+      let ent = blobCache.get(key);
+      if (ent) {
+        if (ent.pendingRevoke != null) {
+          clearTimeout(ent.pendingRevoke);
+          ent.pendingRevoke = undefined;
+          blobStats.inFlightRevokes--;
+        }
+        blobCache.delete(key);
+        blobCache.set(key, ent);
+        blobStats.hits++;
+      } else {
+        blobStats.misses++;
+        const url = httpReq("GET", blobRequestPath(key), null).then((r) => {
+          if (r.status < 200 || r.status >= 300) {
+            throw new Error(`Space resource returned HTTP ${r.status}`);
+          }
+          const ctHeader = r.headers.find(([k]) => k.toLowerCase() === "content-type");
+          const ct = ctHeader?.[1] ?? "application/octet-stream";
+          const blob = new Blob([r.bytes], { type: ct });
+          blobStats.created++;
+          return URL.createObjectURL(blob);
+        }).catch((error) => {
+          if (blobCache.get(key) === ent)
+            blobCache.delete(key);
+          throw error;
+        });
+        ent = { url };
+        blobCache.set(key, ent);
+        __evictIfOverCap();
+      }
+      return frag ? ent.url.then((b) => b + frag) : ent.url;
+    }
+    const HATCH_PIXEL_PREFIX = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+    const HATCH_FRAG = "#hatch=";
+    function isHatchPlaceholder(url) {
+      return url.indexOf(HATCH_PIXEL_PREFIX + HATCH_FRAG) === 0;
+    }
+    function unwrapHatchPlaceholder(url) {
+      if (!isHatchPlaceholder(url))
+        return null;
+      return decodeURIComponent(url.slice((HATCH_PIXEL_PREFIX + HATCH_FRAG).length));
+    }
+    async function rewriteCssTextAsync(text) {
+      const re = /url\(\s*(['"]?)([^'")]+)\1\s*\)/g;
+      const tasks = [];
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        tasks.push({ match: m[0], index: m.index, url: m[2].trim() });
+      }
+      if (tasks.length === 0)
+        return text;
+      const resolved = await Promise.all(tasks.map(async (t) => {
+        if (t.url.startsWith("blob:"))
+          return t.url;
+        const unwrapped = unwrapHatchPlaceholder(t.url);
+        if (unwrapped != null) {
+          try {
+            return await resolveToBlobUrl(unwrapped);
+          } catch {
+            return t.url;
+          }
+        }
+        if (isExternalUrl2(t.url))
+          return t.url;
+        try {
+          return await resolveToBlobUrl(t.url);
+        } catch {
+          return t.url;
+        }
+      }));
+      let out = "";
+      let last = 0;
+      tasks.forEach((t, i) => {
+        out += text.slice(last, t.index);
+        out += `url("${resolved[i]}")`;
+        last = t.index + t.match.length;
+      });
+      out += text.slice(last);
+      return out;
+    }
+    function rewriteCssText(text) {
+      return rewriteCssTextAsync(text);
+    }
+    const mediaSourceLoads = new WeakMap;
+    window.addEventListener("error", (event) => {
+      const source = event.target;
+      if (!event.isTrusted || !(source instanceof HTMLSourceElement) || !(source.parentElement instanceof HTMLMediaElement) || source.hasAttribute("src"))
+        return;
+      const state = mediaSourceLoads.get(source);
+      if (state === "pending" || state === undefined && source.hasAttribute("data-hatch-src")) {
+        event.stopImmediatePropagation();
+      }
+    }, true);
+    function isElement(el) {
+      if (el instanceof Element)
+        return true;
+      const ownerWindow = el?.ownerDocument?.defaultView;
+      return ownerWindow != null && el instanceof ownerWindow.Element;
+    }
+    function setAttr(el, name, value, ...rest) {
+      if (!isElement(el)) {
+        return el.setAttribute(name, value, ...rest);
+      }
+      name = String(name);
+      if (value == null) {
+        if (name.toLowerCase() === "src" && el instanceof HTMLSourceElement) {
+          mediaSourceLoads.set(el, "settled");
+        }
+        try {
+          el.removeAttribute(name);
+        } catch {}
+        return;
+      }
+      const v = String(value);
+      const lcName = name.toLowerCase();
+      const tag = el.tagName?.toUpperCase();
+      if ((tag === "A" || tag === "BASE" || tag === "AREA") && lcName === "href") {
+        el.setAttribute(name, v);
+        return;
+      }
+      if (!URL_ATTRS.has(lcName) && lcName !== "style" && lcName !== "srcset") {
+        el.setAttribute(name, v);
+        return;
+      }
+      if (lcName === "srcset") {
+        const parts = v.split(",").map((s) => s.trim()).filter(Boolean);
+        Promise.all(parts.map(async (p) => {
+          const segs = p.split(/\s+/);
+          const url = segs[0];
+          const rest = segs.slice(1).join(" ");
+          if (isExternalUrl2(url))
+            return p;
+          const resolved = await resolveToBlobUrl(url);
+          return rest ? `${resolved} ${rest}` : resolved;
+        })).then((rebuilt) => {
+          try {
+            el.setAttribute("srcset", rebuilt.join(", "));
+          } catch {}
+        }, () => {
+          try {
+            el.dispatchEvent(new Event("error"));
+          } catch {}
+        });
+        return;
+      }
+      if (URL_ATTRS.has(lcName)) {
+        const isMediaSource = tag === "SOURCE" && lcName === "src";
+        if (isExternalUrl2(v)) {
+          if (isMediaSource)
+            mediaSourceLoads.set(el, "settled");
+          el.setAttribute(name, v);
+          return;
+        }
+        if (isMediaSource)
+          mediaSourceLoads.set(el, "pending");
+        if (tag === "IMG" || tag === "VIDEO" && lcName === "poster") {
+          el.setAttribute(name, TRANSPARENT_PIXEL);
+        }
+        resolveToBlobUrl(v).then((blobUrl) => {
+          if (isMediaSource)
+            mediaSourceLoads.set(el, "settled");
+          try {
+            el.setAttribute(name, blobUrl);
+            if (isMediaSource) {
+              const media = el.parentElement;
+              if (media instanceof HTMLMediaElement && media.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+                const nextSibling = el.nextSibling;
+                el.remove();
+                media.insertBefore(el, nextSibling);
+              }
+            }
+          } catch {}
+        }, () => {
+          if (isMediaSource)
+            mediaSourceLoads.set(el, "settled");
+          if (isMediaSource || tag === "IMG") {
+            el.dispatchEvent(new Event("error"));
+          }
+        });
+        return;
+      }
+      if (lcName === "style") {
+        setStyleAttr(el, v);
+        return;
+      }
+      el.setAttribute(name, v);
+    }
+    function setAttrNS(el, ns, name, value, ...rest) {
+      if (!isElement(el)) {
+        return el.setAttributeNS(ns, name, value, ...rest);
+      }
+      name = String(name);
+      if (value == null) {
+        try {
+          el.removeAttributeNS(ns ?? null, name);
+        } catch {}
+        return;
+      }
+      const v = String(value);
+      const lcName = name.split(":").pop().toLowerCase();
+      if (lcName === "href" && URL_ATTRS.has("href")) {
+        if (isExternalUrl2(v)) {
+          el.setAttributeNS(ns ?? null, name, v);
+          return;
+        }
+        resolveToBlobUrl(v).then((blobUrl) => {
+          try {
+            el.setAttributeNS(ns ?? null, name, blobUrl);
+          } catch {}
+        }, () => {});
+        return;
+      }
+      try {
+        el.setAttributeNS(ns ?? null, name, v);
+      } catch {}
+    }
+    function setUrlProp(el, name, value) {
+      if (isElement(el)) {
+        setAttr(el, name.toLowerCase(), value);
+      } else {
+        el[name] = value;
+      }
+      return value;
+    }
+    const TRANSPARENT_PIXEL = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+    const HTML_TAG_ATTRS = {
+      img: ["src", "srcset", "poster"],
+      image: ["href"],
+      video: ["src", "poster"],
+      audio: ["src"],
+      source: ["src", "srcset"],
+      script: ["src"],
+      link: ["href"],
+      iframe: ["src"],
+      embed: ["src"],
+      object: ["data"],
+      track: ["src"],
+      input: ["src"],
+      form: ["action"],
+      button: ["formaction"],
+      use: ["href"]
+    };
+    function rewriteHtmlString(html) {
+      return html.replace(/<([a-zA-Z][a-zA-Z0-9-]*)\b([^>]*)>/g, (m, tag, attrs) => {
+        const lc = String(tag).toLowerCase();
+        const candidates = HTML_TAG_ATTRS[lc];
+        if (!candidates)
+          return m;
+        let out = attrs;
+        for (const a of candidates) {
+          const re = new RegExp(`\\b${a}\\s*=\\s*("([^"]*)"|'([^']*)'|([^\\s>]+))`, "i");
+          const matched = out.match(re);
+          if (!matched)
+            continue;
+          const value = matched[2] ?? matched[3] ?? matched[4] ?? "";
+          if (isExternalUrl2(value))
+            continue;
+          out = out.replace(re, `data-hatch-${a}="${value.replace(/"/g, "&quot;")}"`);
+        }
+        const styleRe = /\bstyle\s*=\s*("([^"]*)"|'([^']*)')/i;
+        const sm = out.match(styleRe);
+        if (sm) {
+          const value = sm[2] ?? sm[3] ?? "";
+          if (value.includes("url(")) {
+            out = out.replace(styleRe, `data-hatch-style="${value.replace(/"/g, "&quot;")}"`);
+          }
+        }
+        return `<${tag}${out}>`;
+      });
+    }
+    const HTML_URL_ATTRS_BY_TAG = {
+      IMG: ["src", "srcset", "poster"],
+      IMAGE: ["href"],
+      VIDEO: ["src", "poster"],
+      AUDIO: ["src"],
+      SOURCE: ["src", "srcset"],
+      SCRIPT: ["src"],
+      LINK: ["href"],
+      IFRAME: ["src"],
+      EMBED: ["src"],
+      OBJECT: ["data"],
+      TRACK: ["src"],
+      INPUT: ["src"],
+      FORM: ["action"],
+      BUTTON: ["formaction"],
+      USE: ["href", "xlink:href"]
+    };
+    function rewriteSubtreeForTunnel(root) {
+      if (!root)
+        return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
+      let n = walker.currentNode;
+      if (root.nodeType === 1)
+        processOne(root);
+      while (n = walker.nextNode()) {
+        processOne(n);
+      }
+    }
+    function processOne(el) {
+      const tag = (el.tagName ?? "").toUpperCase();
+      const attrs = HTML_URL_ATTRS_BY_TAG[tag];
+      if (attrs) {
+        for (const a of attrs) {
+          const v = el.getAttribute(a);
+          if (v == null)
+            continue;
+          if (isExternalUrl2(v))
+            continue;
+          el.setAttribute("data-hatch-" + a, v);
+          el.removeAttribute(a);
+        }
+      }
+      const style = el.getAttribute("style");
+      if (style && style.includes("url(")) {
+        el.setAttribute("data-hatch-style", style);
+        el.removeAttribute("style");
+      }
+    }
+    function parseAndCleanHtml(html) {
+      const tpl = document.createElement("template");
+      tpl.innerHTML = html;
+      rewriteSubtreeForTunnel(tpl.content);
+      return tpl.content;
+    }
+    function setInnerHTML(el, html, which = "innerHTML") {
+      const s = html == null ? "" : String(html);
+      if (which === "innerHTML" && typeof el.tagName === "string" && el.tagName.toUpperCase() === "TEMPLATE") {
+        try {
+          el.innerHTML = s;
+        } catch {}
+        return;
+      }
+      if (which === "outerHTML") {
+        const frag = parseAndCleanHtml(s);
+        const wrap = document.createElement("div");
+        wrap.appendChild(frag);
+        try {
+          el.outerHTML = wrap.innerHTML;
+        } catch {}
+        queueMicrotask(() => processDataHatchAttrs(document.body));
+        return;
+      }
+      const frag = parseAndCleanHtml(s);
+      try {
+        while (el.firstChild)
+          el.removeChild(el.firstChild);
+        el.appendChild(frag);
+      } catch {}
+      queueMicrotask(() => processDataHatchAttrs(el));
+    }
+    function insertAdjacentHTMLT(el, position, html) {
+      const s = html == null ? "" : String(html);
+      const frag = parseAndCleanHtml(s);
+      const wrap = document.createElement("template");
+      wrap.content.appendChild(frag);
+      try {
+        el.insertAdjacentHTML(position, wrap.innerHTML);
+      } catch {}
+      queueMicrotask(() => processDataHatchAttrs(document.body));
+    }
+    function processDataHatchAttrs(root) {
+      const SELECTORS = "[data-hatch-src], [data-hatch-href], [data-hatch-srcset], [data-hatch-poster], [data-hatch-action], [data-hatch-data], [data-hatch-style]";
+      root.querySelectorAll(SELECTORS).forEach((el) => {
+        const attrs = el.getAttributeNames();
+        for (const a of attrs) {
+          if (!a.startsWith("data-hatch-"))
+            continue;
+          const real = a.slice("data-hatch-".length);
+          const value = el.getAttribute(a) ?? "";
+          el.removeAttribute(a);
+          if (real === "style")
+            setStyleAttr(el, value);
+          else
+            setAttr(el, real, value);
+        }
+      });
+    }
+    const styleProxyCache = new WeakMap;
+    function getStyle(el) {
+      if (el == null)
+        return el;
+      let real;
+      try {
+        real = el.style;
+      } catch {
+        return;
+      }
+      if (real == null || typeof real !== "object" && typeof real !== "function") {
+        return real;
+      }
+      let proxy = styleProxyCache.get(real);
+      if (proxy)
+        return proxy;
+      proxy = new Proxy(real, {
+        get(target, prop, _receiver) {
+          const v = Reflect.get(target, prop, target);
+          if (typeof v === "function")
+            return v.bind(target);
+          return v;
+        },
+        set(target, prop, value) {
+          if (typeof prop === "string") {
+            setStyle(el, prop, value);
+            return true;
+          }
+          return Reflect.set(target, prop, value, target);
+        }
+      });
+      styleProxyCache.set(real, proxy);
+      return proxy;
+    }
+    function setStyle(el, propName, value) {
+      const v = value == null ? "" : String(value);
+      if (propName.startsWith("--")) {
+        rewriteCssText(v).then((rewritten) => {
+          try {
+            el.style.setProperty(propName, rewritten);
+          } catch {}
+        });
+        return;
+      }
+      if (URL_STYLE_PROPS.has(propName) && v.includes("url(")) {
+        rewriteCssText(v).then((rewritten) => {
+          try {
+            el.style[propName] = rewritten;
+          } catch {}
+        });
+        return;
+      }
+      try {
+        el.style[propName] = v;
+      } catch {}
+    }
+    function setStyleAttr(el, attrValue) {
+      if (!attrValue.includes("url(")) {
+        el.setAttribute("style", attrValue);
+        return;
+      }
+      rewriteCssText(attrValue).then((rewritten) => {
+        try {
+          el.setAttribute("style", rewritten);
+        } catch {}
+      });
+    }
+    function setStyleText(styleEl, text) {
+      if (!(styleEl instanceof HTMLStyleElement)) {
+        try {
+          styleEl.textContent = text;
+        } catch {}
+        return;
+      }
+      if (!text.includes("url(")) {
+        styleEl.textContent = text;
+        return;
+      }
+      rewriteCssText(text).then((rewritten) => {
+        try {
+          styleEl.textContent = rewritten;
+        } catch {}
+      });
+    }
+    function tunnelImage(_w, _h) {
+      const img = new originalImage;
+      const desc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src");
+      if (desc?.set) {
+        const origSet = desc.set;
+        const origGet = desc.get;
+        Object.defineProperty(img, "src", {
+          configurable: true,
+          get() {
+            return origGet.call(img);
+          },
+          set(v) {
+            if (v == null)
+              return origSet.call(img, "");
+            const s = String(v);
+            if (isExternalUrl2(s))
+              return origSet.call(img, s);
+            resolveToBlobUrl(s).then((b) => origSet.call(img, b), () => origSet.call(img, s));
+          }
+        });
+      }
+      return img;
+    }
+    function tunnelSendBeacon(url, data) {
+      tunnelFetch(url, { method: "POST", body: data, keepalive: true }).catch(() => {});
+      return true;
+    }
+    function tunnelWorker(url, options) {
+      const own = ownObjectUrl(url, objectUrls);
+      if (own === null || typeof originalWorker !== "function") {
+        throw new Error("[__tunnel] new Worker() is not supported in Muse Spaces.");
+      }
+      const script = objectUrlScripts.get(own);
+      return new originalWorker(script === undefined ? own : originalCreateObjectURL(workerScriptBlob(script)), options);
+    }
+    function tunnelImport(spec) {
+      throw new Error("[__tunnel] dynamic import() of '" + String(spec) + "' is not supported in Muse Spaces.");
+    }
+    function installCssObserver() {
+      try {
+        const proto = window.CSSStyleSheet?.prototype;
+        if (proto) {
+          const origInsertRule = proto.insertRule;
+          proto.insertRule = function(rule, index) {
+            if (typeof rule === "string" && rule.includes("url(")) {
+              const idx = origInsertRule.call(this, rule, index);
+              rewriteCssText(rule).then((rewritten) => {
+                if (rewritten !== rule) {
+                  try {
+                    this.deleteRule(idx);
+                    origInsertRule.call(this, rewritten, idx);
+                  } catch {}
+                }
+              });
+              return idx;
+            }
+            return origInsertRule.call(this, rule, index);
+          };
+          const origReplace = proto.replace;
+          if (origReplace) {
+            proto.replace = function(text) {
+              if (typeof text === "string" && text.includes("url(")) {
+                return rewriteCssText(text).then((rewritten) => origReplace.call(this, rewritten));
+              }
+              return origReplace.call(this, text);
+            };
+          }
+          const origReplaceSync = proto.replaceSync;
+          if (origReplaceSync) {
+            proto.replaceSync = function(text) {
+              if (typeof text === "string" && text.includes("url(")) {
+                const ret = origReplaceSync.call(this, text);
+                rewriteCssText(text).then((rewritten) => {
+                  try {
+                    origReplaceSync.call(this, rewritten);
+                  } catch {}
+                });
+                return ret;
+              }
+              return origReplaceSync.call(this, text);
+            };
+          }
+        }
+      } catch (e) {}
+      function sweepSheet(sheet) {
+        try {
+          const rules = sheet.cssRules;
+          for (let i = 0;i < rules.length; i++) {
+            const rule = rules[i];
+            const txt = rule.cssText;
+            if (txt && (txt.includes(HATCH_FRAG) || txt.includes("url(") && !/url\(\s*["']?(blob:|https?:|data:image\/gif;base64,R0)/.test(txt))) {
+              rewriteCssText(txt).then((rewritten) => {
+                if (rewritten !== txt) {
+                  try {
+                    sheet.deleteRule(i);
+                    sheet.insertRule(rewritten, i);
+                  } catch {}
+                }
+              });
+            }
+          }
+        } catch {}
+      }
+      function sweepAll() {
+        for (const sheet of Array.from(document.styleSheets)) {
+          sweepSheet(sheet);
+        }
+      }
+      const mo = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+          for (const node of Array.from(m.addedNodes)) {
+            if (node instanceof HTMLStyleElement) {
+              const txt = node.textContent ?? "";
+              if (txt.includes("url(")) {
+                rewriteCssText(txt).then((rewritten) => {
+                  if (rewritten !== txt) {
+                    try {
+                      node.textContent = rewritten;
+                    } catch {}
+                  }
+                });
+              }
+            } else if (node instanceof HTMLLinkElement && node.rel === "stylesheet") {
+              node.addEventListener("load", () => sweepSheet(node.sheet), { once: true });
+            }
+          }
+        }
+      });
+      mo.observe(document, { subtree: true, childList: true });
+      Promise.resolve().then(sweepAll);
+      setTimeout(sweepAll, 0);
+      setTimeout(sweepAll, 50);
+      setTimeout(sweepAll, 250);
+    }
+    function rewriteAuthoredHtml() {
+      const SELECTORS = "[data-hatch-src], [data-hatch-href], [data-hatch-srcset]";
+      document.querySelectorAll(SELECTORS).forEach((el) => {
+        const src = el.getAttribute("data-hatch-src");
+        const href = el.getAttribute("data-hatch-href");
+        const srcset = el.getAttribute("data-hatch-srcset");
+        if (src)
+          setAttr(el, "src", src);
+        if (href)
+          setAttr(el, "href", href);
+        if (srcset)
+          setAttr(el, "srcset", srcset);
+      });
+    }
+    let historyUrlWarned = false;
+    function warnHistoryUrlDropped(method, url) {
+      if (url === undefined || url === null)
+        return;
+      if (historyUrlWarned)
+        return;
+      historyUrlWarned = true;
+      try {
+        console.warn("[__tunnel] history." + method + "() was called with a URL; the URL was ignored. A Muse web artifact " + "renders in an opaque origin with no navigable URL of its own, so " + "the browser rejects any URL change. State kept in the URL will not " + "persist or survive a reload — keep it in component state, or in " + "the artifact's database through a server action.");
+      } catch {}
+    }
+    const originalFetch = globalThis.fetch?.bind(globalThis) ?? (() => {
+      throw new Error("no native fetch");
+    });
+    const originalXHR = globalThis.XMLHttpRequest;
+    const originalWorker = globalThis.Worker;
+    const originalCreateObjectURL = URL.createObjectURL.bind(URL);
+    const originalImage = globalThis.Image;
+    const tunnel = {
+      fetch: tunnelFetch,
+      XHR: TunnelXHR,
+      WebSocket: TunnelWebSocket,
+      EventSource: TunnelEventSource,
+      Image: tunnelImage,
+      Worker: tunnelWorker,
+      import: tunnelImport,
+      sendBeacon: tunnelSendBeacon,
+      setAttr,
+      setAttrNS,
+      setUrlProp,
+      setStyle,
+      getStyle,
+      setStyleAttr,
+      setStyleText,
+      setInnerHTML,
+      insertAdjacentHTML: insertAdjacentHTMLT,
+      rewriteCssText,
+      resolveToBlobUrl,
+      processDataHatchAttrs,
+      rewriteHtmlString,
+      _resolveUrlString: (v) => v,
+      _resolveCssValue: (v) => v,
+      _resolveCssText: (v) => v,
+      _resolveStyleProp: (v) => v,
+      _importMeta: {
+        get url() {
+          return importMetaUrl(SELF_HREF, SELF_BASE_DIR);
+        }
+      },
+      _state: {
+        get port() {
+          return port;
+        },
+        get inFlight() {
+          return pending.size;
+        },
+        get blobCacheSize() {
+          return blobCache.size;
+        },
+        get blobStats() {
+          return { ...blobStats };
+        }
+      }
+    };
+    globalThis.__tunnel = tunnel;
+    window.__tunnel = tunnel;
+    try {
+      globalThis.fetch = tunnelFetch;
+      window.fetch = tunnelFetch;
+      globalThis.XMLHttpRequest = TunnelXHR;
+      window.XMLHttpRequest = TunnelXHR;
+      globalThis.WebSocket = TunnelWebSocket;
+      window.WebSocket = TunnelWebSocket;
+      globalThis.EventSource = TunnelEventSource;
+      window.EventSource = TunnelEventSource;
+      const nav = globalThis.navigator;
+      if (nav && typeof nav.sendBeacon === "function") {
+        nav.sendBeacon = (url, data) => tunnelSendBeacon(url, data);
+      }
+      const NativeURL = globalThis.URL;
+      const TunnelURL = function(url, base) {
+        return resolveTunnelUrl(url, base, SELF_HREF, NativeURL);
+      };
+      TunnelURL.prototype = NativeURL.prototype;
+      for (const k of Object.getOwnPropertyNames(NativeURL)) {
+        if (k === "prototype" || k === "length" || k === "name")
+          continue;
+        try {
+          TunnelURL[k] = NativeURL[k];
+        } catch {}
+      }
+      globalThis.URL = TunnelURL;
+      window.URL = TunnelURL;
+    } catch {}
+    try {
+      const hist = globalThis.history;
+      if (hist && typeof hist.pushState === "function" && typeof hist.replaceState === "function") {
+        const nativePushState = hist.pushState.bind(hist);
+        const nativeReplaceState = hist.replaceState.bind(hist);
+        hist.pushState = function(state, title, url) {
+          warnHistoryUrlDropped("pushState", url);
+          return nativePushState(state, title ?? "");
+        };
+        hist.replaceState = function(state, title, url) {
+          warnHistoryUrlDropped("replaceState", url);
+          return nativeReplaceState(state, title ?? "");
+        };
+      }
+    } catch {}
+    try {
+      const nativeCreateObjectURL = URL.createObjectURL.bind(URL);
+      const nativeRevokeObjectURL = URL.revokeObjectURL.bind(URL);
+      URL.createObjectURL = function(obj) {
+        const created = nativeCreateObjectURL(obj);
+        try {
+          objectUrls.add(created);
+          if (isWorkerScriptBlob(obj))
+            objectUrlScripts.set(created, obj);
+        } catch {}
+        return created;
+      };
+      URL.revokeObjectURL = function(objectUrl) {
+        try {
+          objectUrls.delete(objectUrl);
+          objectUrlScripts.delete(objectUrl);
+        } catch {}
+        nativeRevokeObjectURL(objectUrl);
+      };
+    } catch {}
+    const announceEpoch = Math.random().toString(36).slice(2) + "-" + Date.now().toString(36);
+    let announceTimer = null;
+    function announce() {
+      try {
+        window.parent.postMessage({ type: "bundle:ready", epoch: announceEpoch }, "*");
+      } catch {}
+    }
+    function startAnnouncing() {
+      announce();
+      announceTimer = setInterval(() => {
+        if (port != null) {
+          if (announceTimer != null)
+            clearInterval(announceTimer);
+          announceTimer = null;
+          return;
+        }
+        announce();
+      }, 120);
+    }
+    function onParentMessage(ev) {
+      const data = ev.data;
+      if (!data || typeof data !== "object")
+        return;
+      if (data.type === "bundle:init-port" && ev.ports && ev.ports[0]) {
+        if (port != null)
+          return;
+        if (announceTimer != null) {
+          clearInterval(announceTimer);
+          announceTimer = null;
+        }
+        port = ev.ports[0];
+        port.onmessage = (pe) => {
+          const msg = pe.data;
+          if (!msg || typeof msg !== "object")
+            return;
+          if (msg.type === "http.res") {
+            const ent = pending.get(msg.id);
+            if (ent) {
+              pending.delete(msg.id);
+              ent.resolve(msg);
+            }
+          } else if (msg.type === "ws.opened" || msg.type === "ws.message" || msg.type === "ws.closed" || msg.type === "ws.error") {
+            openWs.get(msg.id)?._handle(msg);
+          }
+        };
+        port.start?.();
+        portReadyResolve?.(port);
+        installCssObserver();
+        rewriteAuthoredHtml();
+        try {
+          window.parent.postMessage({ type: "bundle:port-attached" }, "*");
+        } catch {}
+      }
+    }
+    window.addEventListener("message", onParentMessage);
+    installDownloadLinks(tunnelFetch, isExternalUrl2, __BLOB_REVOKE_DELAY_MS);
+    if (document.readyState === "complete" || document.readyState === "interactive") {
+      startAnnouncing();
+    } else {
+      document.addEventListener("DOMContentLoaded", startAnnouncing);
+    }
+  })();
+})();
+
+;
+(() => {
+  const params = new URLSearchParams(location.hash.slice(1));
+  const root = document.documentElement;
+  if (params.get("hatch_target") === "tv") root.dataset.hatchTarget = "tv";
+  const widget = params.get("hatch_view") === "widget";
+  root.dataset.hatchView = widget ? "widget" : "app";
+  if (widget) {
+    root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+    root.dataset.hatchInstance = params.get("hatch_instance") || "";
+    const sizes = ["small", "medium", "large", "watch", "watch_round"];
+    root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+    const style = document.createElement("style");
+    __tunnel.setStyleText(style, 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }');
+    document.head.prepend(style);
+  }
+})();
+;
+var LS_KEY = 'keuangan_statis_v1';
+var EXPENSE_CATS = ['Makanan', 'Transportasi', 'Belanja', 'Tagihan', 'Kesehatan', 'Hiburan', 'Pendidikan', 'Lainnya'];
+var INCOME_CATS = ['Gaji', 'Usaha', 'Investasi', 'Bonus', 'Lainnya'];
+var MONTHS_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+var MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+var NAV = [{
+  id: 'home',
+  label: 'Beranda',
+  icon: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>'
+}, {
+  id: 'tx',
+  label: 'Transaksi',
+  icon: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>'
+}, {
+  id: 'save',
+  label: 'Tabungan',
+  icon: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 1 3 2 4-1 .7-1.3 2.2-.5 3 .5.6 1.7.5 2.5-.2 1 .6 2.4 1 4 1 4.5 0 7-2.5 7-6 0-1.5-.5-2.7-1-3.5.5-.6.5-1.5-.5-2.5C18.5 6 19 5.5 19 5z"/><circle cx="9" cy="10" r="1" fill="currentColor"/></svg>'
+}, {
+  id: 'wish',
+  label: 'Wish List',
+  icon: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>'
+}, {
+  id: 'budget',
+  label: 'Anggaran',
+  icon: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg>'
+}, {
+  id: 'settings',
+  label: 'Pengaturan',
+  icon: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.4 1z"/></svg>'
+}, {
+  id: 'apk',
+  label: 'Panduan PWA',
+  icon: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>'
+}];
+var memoryFallback = null;
+var storageOK = true;
+function emptyState() {
+  return {
+    transactions: [],
+    savings: [],
+    wishlist: [],
+    budgets: []
+  };
+}
+function loadState() {
+  try {
+    var raw = window.localStorage.getItem(LS_KEY);
+    if (!raw) return emptyState();
+    var s = JSON.parse(raw);
+    if (!s || typeof s !== 'object') return emptyState();
+    if (!s.transactions) s.transactions = [];
+    if (!s.savings) s.savings = [];
+    if (!s.wishlist) s.wishlist = [];
+    if (!s.budgets) s.budgets = [];
+    return s;
+  } catch (e) {
+    storageOK = false;
+    return memoryFallback || emptyState();
+  }
+}
+function saveState() {
+  try {
+    window.localStorage.setItem(LS_KEY, JSON.stringify(state));
+  } catch (e) {
+    storageOK = false;
+    memoryFallback = state;
+  }
+}
+var state = loadState();
+function $(id) {
+  return document.getElementById(id);
+}
+function uid() {
+  return 'id' + new Date().getTime().toString(36) + Math.floor(Math.random() * 100000).toString(36);
+}
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function fmt(n) {
+  var neg = n < 0;
+  var s = String(Math.round(Math.abs(Number(n) || 0)));
+  var out = '';
+  while (s.length > 3) {
+    out = '.' + s.slice(s.length - 3) + out;
+    s = s.slice(0, s.length - 3);
+  }
+  return (neg ? '-Rp ' : 'Rp ') + s + out;
+}
+function pad2(n) {
+  return (n < 10 ? '0' : '') + n;
+}
+function todayStr() {
+  var d = new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+function monthStr(d) {
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1);
+}
+function fmtDate(ds) {
+  if (!ds) return '';
+  var p = ds.split('-');
+  if (p.length < 3) return ds;
+  return parseInt(p[2], 10) + ' ' + MONTHS_ID[parseInt(p[1], 10) - 1] + ' ' + p[0];
+}
+function fmtMonth(ms) {
+  if (!ms) return '';
+  var p = ms.split('-');
+  return MONTHS_ID[parseInt(p[1], 10) - 1] + ' ' + p[0];
+}
+function toast(msg) {
+  var t = $('toast');
+  t.textContent = msg;
+  __tunnel.setStyle(t, "display", 'block');
+  setTimeout(function () {
+    __tunnel.setStyle(t, "display", 'none');
+  }, 2400);
+}
+var confirmCb = null;
+function askConfirm(title, text, cb) {
+  $('modalTitle').textContent = title;
+  $('modalText').textContent = text;
+  confirmCb = cb;
+  $('modalBg').className = 'modal-bg open';
+}
+function closeModal() {
+  $('modalBg').className = 'modal-bg';
+  confirmCb = null;
+}
+function totals() {
+  var saldo = 0,
+    i;
+  for (i = 0; i < state.transactions.length; i++) {
+    var t = state.transactions[i];
+    saldo += (t.type === 'income' ? 1 : -1) * (Number(t.amount) || 0);
+  }
+  var cm = monthStr(new Date());
+  var mIn = 0,
+    mOut = 0;
+  for (i = 0; i < state.transactions.length; i++) {
+    var x = state.transactions[i];
+    if (x.date && x.date.slice(0, 7) === cm) {
+      if (x.type === 'income') mIn += Number(x.amount) || 0;else mOut += Number(x.amount) || 0;
+    }
+  }
+  return {
+    saldo: saldo,
+    mIn: mIn,
+    mOut: mOut
+  };
+}
+function spentInMonth(month, category) {
+  var sum = 0;
+  for (var i = 0; i < state.transactions.length; i++) {
+    var t = state.transactions[i];
+    if (t.type === 'expense' && t.date && t.date.slice(0, 7) === month && t.category === category) sum += Number(t.amount) || 0;
+  }
+  return sum;
+}
+var currentView = 'home';
+function buildNav() {
+  var side = '',
+    bot = '',
+    i;
+  for (i = 0; i < NAV.length; i++) {
+    side += '<button type="button" class="navbtn" data-nav="' + NAV[i].id + '">' + NAV[i].icon + '<span>' + NAV[i].label + '</span></button>';
+  }
+  for (i = 0; i < 4; i++) {
+    bot += '<button type="button" data-nav="' + NAV[i].id + '">' + NAV[i].icon + '<span>' + NAV[i].label + '</span></button>';
+  }
+  bot += '<button type="button" data-nav="more"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg><span>Lainnya</span></button>';
+  __tunnel.setInnerHTML($('sidebarNav'), '<div class="brand">Catatan Keuangan</div>' + side, "innerHTML");
+  __tunnel.setInnerHTML($('bottomNav'), bot, "innerHTML");
+  var btns = document.querySelectorAll('[data-nav]');
+  for (i = 0; i < btns.length; i++) {
+    btns[i].onclick = function (id) {
+      return function () {
+        showView(id);
+      };
+    }(btns[i].getAttribute('data-nav'));
+  }
+}
+function showView(id) {
+  currentView = id;
+  var views = document.querySelectorAll('.view');
+  for (var i = 0; i < views.length; i++) views[i].className = 'view';
+  var el = $('view-' + id);
+  if (el) el.className = 'view active';
+  var activeId = id === 'budget' || id === 'settings' || id === 'apk' ? 'more' : id;
+  var btns = document.querySelectorAll('[data-nav]');
+  for (var j = 0; j < btns.length; j++) {
+    btns[j].className = btns[j].className.replace(/ ?active/g, '');
+    var navId = btns[j].getAttribute('data-nav');
+    if (navId === id || navId === activeId) btns[j].className += ' active';
+  }
+  window.scrollTo(0, 0);
+  renderAll();
+}
+function renderHome() {
+  var t = totals();
+  var d = new Date();
+  $('homeDate').textContent = 'Hari ini: ' + d.getDate() + ' ' + MONTHS_ID[d.getMonth()] + ' ' + d.getFullYear();
+  $('saldoBig').textContent = fmt(t.saldo);
+  $('monthIn').textContent = fmt(t.mIn);
+  $('monthOut').textContent = fmt(t.mOut);
+  var diff = t.mIn - t.mOut;
+  if (t.mIn === 0 && t.mOut === 0) {
+    $('surplusTitle').textContent = 'Ringkasan bulan ini';
+    $('surplusText').textContent = 'Belum ada transaksi bulan ini. Tambahkan transaksi pertama Anda untuk melihat ringkasannya di sini.';
+  } else if (diff >= 0) {
+    $('surplusTitle').textContent = 'Surplus bulan ini';
+    $('surplusText').textContent = 'Selisih pemasukan dan pengeluaran bulan ini: ' + fmt(diff) + '. Pertahankan kebiasaan baik ini.';
+  } else {
+    $('surplusTitle').textContent = 'Defisit bulan ini';
+    $('surplusText').textContent = 'Pengeluaran bulan ini lebih besar ' + fmt(-diff) + ' dari pemasukan. Cek anggaran Anda untuk mengendalikan pengeluaran.';
+  }
+  var months = [],
+    max = 1,
+    i,
+    j;
+  for (i = 5; i >= 0; i--) {
+    var md = new Date(d.getFullYear(), d.getMonth() - i, 1);
+    var ms = monthStr(md);
+    var mi = 0,
+      mo = 0;
+    for (j = 0; j < state.transactions.length; j++) {
+      var x = state.transactions[j];
+      if (x.date && x.date.slice(0, 7) === ms) {
+        if (x.type === 'income') mi += Number(x.amount) || 0;else mo += Number(x.amount) || 0;
+      }
+    }
+    months.push({
+      label: MONTHS_SHORT[md.getMonth()],
+      inc: mi,
+      out: mo
+    });
+    if (mi > max) max = mi;
+    if (mo > max) max = mo;
+  }
+  var hasData = false;
+  for (i = 0; i < months.length; i++) if (months[i].inc > 0 || months[i].out > 0) hasData = true;
+  if (!hasData) {
+    __tunnel.setInnerHTML($('chartWrap'), '<p class="muted small">Belum ada data untuk ditampilkan.</p>', "innerHTML");
+  } else {
+    var h = '<div class="chart">';
+    for (i = 0; i < months.length; i++) {
+      var hi = Math.round(months[i].inc / max * 92);
+      var ho = Math.round(months[i].out / max * 92);
+      h += '<div class="col"><div class="bars"><div class="b in" style="height:' + hi + 'px"></div><div class="b out" style="height:' + ho + 'px"></div></div><div class="cl">' + months[i].label + '</div></div>';
+    }
+    h += '</div>';
+    __tunnel.setInnerHTML($('chartWrap'), h, "innerHTML");
+  }
+  var cm = monthStr(new Date());
+  var catMap = {},
+    total = 0;
+  for (i = 0; i < state.transactions.length; i++) {
+    var y = state.transactions[i];
+    if (y.type === 'expense' && y.date && y.date.slice(0, 7) === cm) {
+      catMap[y.category] = (catMap[y.category] || 0) + (Number(y.amount) || 0);
+      total += Number(y.amount) || 0;
+    }
+  }
+  var cats = [];
+  for (var k in catMap) if (catMap.hasOwnProperty(k)) cats.push({
+    name: k,
+    val: catMap[k]
+  });
+  cats.sort(function (a, b) {
+    return b.val - a.val;
+  });
+  if (!cats.length) {
+    __tunnel.setInnerHTML($('catBreakdown'), '<p class="muted small">Belum ada pengeluaran bulan ini.</p>', "innerHTML");
+  } else {
+    var c = '';
+    for (i = 0; i < cats.length; i++) {
+      var pct = total > 0 ? Math.round(cats[i].val / total * 100) : 0;
+      c += '<div class="bar-row"><div class="nm">' + esc(cats[i].name) + '</div><div class="track"><div class="fill" style="width:' + pct + '%"></div></div><div class="vl">' + fmt(cats[i].val) + '</div></div>';
+    }
+    __tunnel.setInnerHTML($('catBreakdown'), c, "innerHTML");
+  }
+  if ($('wSaldo')) {
+    $('wSaldo').textContent = fmt(t.saldo);
+    $('wIn').textContent = fmt(t.mIn);
+    $('wOut').textContent = fmt(t.mOut);
+  }
+}
+function fillCategorySelect(sel, type, keepAll) {
+  var cats = type === 'income' ? INCOME_CATS : EXPENSE_CATS;
+  var h = keepAll ? '<option value="">Semua kategori</option>' : '';
+  for (var i = 0; i < cats.length; i++) h += '<option value="' + esc(cats[i]) + '">' + esc(cats[i]) + '</option>';
+  __tunnel.setInnerHTML(sel, h, "innerHTML");
+}
+function renderTxList() {
+  var q = ($('txSearch').value || '').toLowerCase();
+  var fType = $('txFilterType').value;
+  var fCat = $('txFilterCat').value;
+  var list = [];
+  for (var i = 0; i < state.transactions.length; i++) {
+    var t = state.transactions[i];
+    if (fType && t.type !== fType) continue;
+    if (fCat && t.category !== fCat) continue;
+    if (q && ((t.note || '') + ' ' + (t.category || '')).toLowerCase().indexOf(q) < 0) continue;
+    list.push(t);
+  }
+  list.sort(function (a, b) {
+    return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
+  });
+  if (!list.length) {
+    __tunnel.setInnerHTML($('txList'), '<div class="empty" style="margin-top:14px"><b>Belum ada transaksi</b>Transaksi yang cocok dengan filter akan muncul di sini. Tambahkan lewat formulir di atas.</div>', "innerHTML");
+    return;
+  }
+  var h = '',
+    lastDate = '';
+  for (var j = 0; j < list.length; j++) {
+    var x = list[j];
+    if (x.date !== lastDate) {
+      h += '<div class="date-head">' + fmtDate(x.date) + '</div>';
+      lastDate = x.date;
+    }
+    var isIn = x.type === 'income';
+    h += '<div class="tx-item"><div class="tx-ic ' + (isIn ? 'in' : 'out') + '">' + (isIn ? '+' : '-') + '</div>' + '<div class="tx-main"><div><b>' + esc(x.category) + '</b></div>' + '<div class="small muted">' + esc(x.note || 'Tanpa catatan') + '</div></div>' + '<div style="text-align:right"><div class="tx-amt ' + (isIn ? 'in' : 'out') + '">' + (isIn ? '+' : '-') + fmt(x.amount).replace('-', '') + '</div>' + '<div style="margin-top:4px"><button type="button" class="btn secondary small-btn" data-edit-tx="' + x.id + '">Edit</button> ' + '<button type="button" class="btn secondary small-btn" data-del-tx="' + x.id + '">Hapus</button></div></div></div>';
+  }
+  __tunnel.setInnerHTML($('txList'), h, "innerHTML");
+  bindRowButtons('data-edit-tx', editTx);
+  bindRowButtons('data-del-tx', function (id) {
+    askConfirm('Hapus transaksi?', 'Transaksi ini akan dihapus permanen dari perangkat ini.', function () {
+      deleteById('transactions', id);
+      toast('Transaksi dihapus');
+    });
+  });
+}
+function bindRowButtons(attr, fn) {
+  var els = document.querySelectorAll('[' + attr + ']');
+  for (var i = 0; i < els.length; i++) {
+    els[i].onclick = function (id) {
+      return function () {
+        fn(id);
+      };
+    }(els[i].getAttribute(attr));
+  }
+}
+function findById(arr, id) {
+  for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i];
+  return null;
+}
+function deleteById(key, id) {
+  var arr = state[key];
+  for (var i = 0; i < arr.length; i++) if (arr[i].id === id) {
+    arr.splice(i, 1);
+    break;
+  }
+  saveState();
+  renderAll();
+}
+function editTx(id) {
+  var t = findById(state.transactions, id);
+  if (!t) return;
+  $('txId').value = t.id;
+  $('txType').value = t.type;
+  fillCategorySelect($('txCategory'), t.type, false);
+  $('txCategory').value = t.category;
+  $('txAmount').value = t.amount;
+  $('txDate').value = t.date;
+  $('txNote').value = t.note || '';
+  $('txFormTitle').textContent = 'Edit transaksi';
+  __tunnel.setStyle($('txCancelEdit'), "display", '');
+  window.scrollTo(0, 0);
+}
+function resetTxForm() {
+  $('txForm').reset();
+  $('txId').value = '';
+  $('txType').value = 'expense';
+  fillCategorySelect($('txCategory'), 'expense', false);
+  $('txDate').value = todayStr();
+  $('txFormTitle').textContent = 'Tambah transaksi';
+  __tunnel.setStyle($('txCancelEdit'), "display", 'none');
+}
+function renderSavings() {
+  var wrap = $('svList');
+  if (!state.savings.length) {
+    __tunnel.setInnerHTML(wrap, '<div class="empty"><b>Belum ada target tabungan</b>Buat target pertama Anda lewat formulir di atas, misalnya dana darurat atau liburan.</div>', "innerHTML");
+    return;
+  }
+  var h = '';
+  for (var i = 0; i < state.savings.length; i++) {
+    var s = state.savings[i];
+    var cur = Number(s.current) || 0,
+      tgt = Number(s.target) || 0;
+    var pct = tgt > 0 ? Math.min(100, Math.round(cur / tgt * 100)) : 0;
+    h += '<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3 style="font-size:16px"><span class="swatch" style="background:' + esc(s.color || '#0f766e') + '"></span>' + esc(s.name) + '</h3>' + (pct >= 100 ? '<span class="chip done">Tercapai</span>' : '<span class="chip">' + pct + '%</span>') + '</div>' + '<div class="progress"><div style="width:' + pct + '%;background:' + esc(s.color || '#0f766e') + '"></div></div>' + '<div class="small muted">Terkumpul <b style="color:var(--text)">' + fmt(cur) + '</b> dari ' + fmt(tgt) + (s.deadline ? ' &middot; Deadline: ' + fmtDate(s.deadline) : '') + '</div>' + '<div class="inline-form" style="margin-top:10px"><div><input type="number" min="1" step="any" inputmode="numeric" placeholder="Jumlah (Rp)" id="svAmt-' + s.id + '" /></div>' + '<button type="button" class="btn small-btn" data-sv-add="' + s.id + '">+ Tambah</button>' + '<button type="button" class="btn secondary small-btn" data-sv-sub="' + s.id + '">Tarik</button></div>' + '<div style="margin-top:10px;display:flex;gap:8px"><button type="button" class="btn secondary small-btn" data-edit-sv="' + s.id + '">Edit</button>' + '<button type="button" class="btn secondary small-btn" data-del-sv="' + s.id + '">Hapus</button></div></div>';
+  }
+  __tunnel.setInnerHTML(wrap, h, "innerHTML");
+  bindRowButtons('data-edit-sv', editSv);
+  bindRowButtons('data-del-sv', function (id) {
+    askConfirm('Hapus target tabungan?', 'Target ini beserta catatan terkumpulnya akan dihapus.', function () {
+      deleteById('savings', id);
+      toast('Target tabungan dihapus');
+    });
+  });
+  bindRowButtons('data-sv-add', function (id) {
+    changeSaving(id, 1);
+  });
+  bindRowButtons('data-sv-sub', function (id) {
+    changeSaving(id, -1);
+  });
+}
+function changeSaving(id, sign) {
+  var inp = $('svAmt-' + id);
+  var amt = Number(inp && inp.value) || 0;
+  if (amt <= 0) {
+    toast('Isi jumlahnya dulu');
+    return;
+  }
+  var s = findById(state.savings, id);
+  if (!s) return;
+  s.current = Math.max(0, (Number(s.current) || 0) + sign * amt);
+  saveState();
+  renderAll();
+  toast(sign > 0 ? 'Tabungan ditambah' : 'Tabungan ditarik');
+}
+function editSv(id) {
+  var s = findById(state.savings, id);
+  if (!s) return;
+  $('svId').value = s.id;
+  $('svName').value = s.name;
+  $('svTarget').value = s.target;
+  $('svStart').value = s.current;
+  $('svDeadline').value = s.deadline || '';
+  $('svColor').value = s.color || '#0f766e';
+  $('svFormTitle').textContent = 'Edit target tabungan';
+  __tunnel.setStyle($('svCancelEdit'), "display", '');
+  window.scrollTo(0, 0);
+}
+function resetSvForm() {
+  $('svForm').reset();
+  $('svId').value = '';
+  $('svFormTitle').textContent = 'Buat target tabungan';
+  __tunnel.setStyle($('svCancelEdit'), "display", 'none');
+}
+function renderWish() {
+  var wrap = $('wlList');
+  if (!state.wishlist.length) {
+    __tunnel.setInnerHTML(wrap, '<div class="empty"><b>Wish list masih kosong</b>Tambahkan barang impian Anda lewat formulir di atas dan mulai menabung untuknya.</div>', "innerHTML");
+    return;
+  }
+  var h = '';
+  for (var i = 0; i < state.wishlist.length; i++) {
+    var w = state.wishlist[i];
+    var saved = Number(w.saved) || 0,
+      price = Number(w.price) || 0;
+    var pct = price > 0 ? Math.min(100, Math.round(saved / price * 100)) : 0;
+    var done = saved >= price && price > 0;
+    var chipCls = w.priority === 'Tinggi' ? 'high' : w.priority === 'Sedang' ? 'med' : '';
+    h += '<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3 style="font-size:16px">' + esc(w.name) + '</h3>' + '<span>' + (done ? '<span class="chip done">Tercapai</span> ' : '') + '<span class="chip ' + chipCls + '">Prioritas ' + esc(w.priority) + '</span></span></div>' + '<div class="progress"><div style="width:' + pct + '%"></div></div>' + '<div class="small muted">Ditabung <b style="color:var(--text)">' + fmt(saved) + '</b> dari ' + fmt(price) + ' (' + pct + '%)</div>' + (w.link ? '<div class="small" style="margin-top:6px"><a href="' + esc(w.link) + '" target="_blank" rel="noopener">Lihat produk</a></div>' : '') + '<div class="inline-form" style="margin-top:10px"><div><input type="number" min="1" step="any" inputmode="numeric" placeholder="Tabung (Rp)" id="wlAmt-' + w.id + '" /></div>' + '<button type="button" class="btn small-btn" data-wl-add="' + w.id + '">+ Tabung</button></div>' + '<div style="margin-top:10px;display:flex;gap:8px"><button type="button" class="btn secondary small-btn" data-edit-wl="' + w.id + '">Edit</button>' + '<button type="button" class="btn secondary small-btn" data-del-wl="' + w.id + '">Hapus</button></div></div>';
+  }
+  __tunnel.setInnerHTML(wrap, h, "innerHTML");
+  bindRowButtons('data-edit-wl', editWl);
+  bindRowButtons('data-del-wl', function (id) {
+    askConfirm('Hapus wish list?', 'Item ini akan dihapus dari wish list Anda.', function () {
+      deleteById('wishlist', id);
+      toast('Wish list dihapus');
+    });
+  });
+  bindRowButtons('data-wl-add', function (id) {
+    var inp = $('wlAmt-' + id);
+    var amt = Number(inp && inp.value) || 0;
+    if (amt <= 0) {
+      toast('Isi jumlah tabungannya dulu');
+      return;
+    }
+    var w = findById(state.wishlist, id);
+    if (!w) return;
+    w.saved = (Number(w.saved) || 0) + amt;
+    saveState();
+    renderAll();
+    toast('Tabungan wish list ditambah');
+  });
+}
+function editWl(id) {
+  var w = findById(state.wishlist, id);
+  if (!w) return;
+  $('wlId').value = w.id;
+  $('wlName').value = w.name;
+  $('wlPrice').value = w.price;
+  $('wlSaved').value = w.saved;
+  $('wlPriority').value = w.priority;
+  $('wlLink').value = w.link || '';
+  $('wlFormTitle').textContent = 'Edit wish list';
+  __tunnel.setStyle($('wlCancelEdit'), "display", '');
+  window.scrollTo(0, 0);
+}
+function resetWlForm() {
+  $('wlForm').reset();
+  $('wlId').value = '';
+  $('wlPriority').value = 'Sedang';
+  $('wlFormTitle').textContent = 'Tambah wish list';
+  __tunnel.setStyle($('wlCancelEdit'), "display", 'none');
+}
+function renderBudgets() {
+  var wrap = $('bgList');
+  if (!state.budgets.length) {
+    __tunnel.setInnerHTML(wrap, '<div class="empty"><b>Belum ada anggaran</b>Buat batas pengeluaran per kategori per bulan lewat formulir di atas.</div>', "innerHTML");
+    return;
+  }
+  var sorted = state.budgets.slice(0);
+  sorted.sort(function (a, b) {
+    return a.month < b.month ? 1 : -1;
+  });
+  var h = '';
+  for (var i = 0; i < sorted.length; i++) {
+    var b = sorted[i];
+    var spent = spentInMonth(b.month, b.category);
+    var limit = Number(b.limit) || 0;
+    var pct = limit > 0 ? Math.min(100, Math.round(spent / limit * 100)) : 0;
+    var over = spent > limit;
+    h += '<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3 style="font-size:16px">' + esc(b.category) + '</h3><span class="chip">' + fmtMonth(b.month) + '</span></div>' + '<div class="progress"><div style="width:' + pct + '%;background:' + (over ? 'var(--danger)' : 'var(--accent)') + '"></div></div>' + '<div class="small muted">Terpakai <b style="color:var(--text)">' + fmt(spent) + '</b> dari batas ' + fmt(limit) + ' (' + pct + '%)</div>' + (over ? '<div class="warnbox">Anggaran terlampaui sebesar ' + fmt(spent - limit) + '. Kurangi pengeluaran kategori ini bulan ini.</div>' : '') + '<div style="margin-top:10px;display:flex;gap:8px"><button type="button" class="btn secondary small-btn" data-edit-bg="' + b.id + '">Edit</button>' + '<button type="button" class="btn secondary small-btn" data-del-bg="' + b.id + '">Hapus</button></div></div>';
+  }
+  __tunnel.setInnerHTML(wrap, h, "innerHTML");
+  bindRowButtons('data-edit-bg', editBg);
+  bindRowButtons('data-del-bg', function (id) {
+    askConfirm('Hapus anggaran?', 'Anggaran ini akan dihapus.', function () {
+      deleteById('budgets', id);
+      toast('Anggaran dihapus');
+    });
+  });
+}
+function editBg(id) {
+  var b = findById(state.budgets, id);
+  if (!b) return;
+  $('bgId').value = b.id;
+  $('bgMonth').value = b.month;
+  $('bgCategory').value = b.category;
+  $('bgLimit').value = b.limit;
+  $('bgFormTitle').textContent = 'Edit anggaran';
+  __tunnel.setStyle($('bgCancelEdit'), "display", '');
+  window.scrollTo(0, 0);
+}
+function resetBgForm() {
+  $('bgForm').reset();
+  $('bgId').value = '';
+  $('bgMonth').value = monthStr(new Date());
+  $('bgFormTitle').textContent = 'Buat anggaran';
+  __tunnel.setStyle($('bgCancelEdit'), "display", 'none');
+}
+var FILE_PACKAGE = ['{', '  "name": "catatan-keuangan",', '  "version": "1.0.0",', '  "private": true,', '  "description": "Aplikasi Pencatatan Keuangan - versi statis untuk dibungkus Capacitor",', '  "scripts": {', '    "build": "echo versi statis, tidak perlu build"', '  },', '  "dependencies": {', '    "@capacitor/android": "^6.0.0",', '    "@capacitor/core": "^6.0.0"', '  },', '  "devDependencies": {', '    "@capacitor/cli": "^6.0.0"', '  }', '}'].join('\n');
+var FILE_CAPACITOR = ['{', '  "appId": "id.aditiahermawan.catatan.keuangan",', '  "appName": "Catatan Keuangan",', '  "webDir": "www"', '}'].join('\n');
+var FILE_WORKFLOW = ['name: Build APK', '', 'on:', '  push:', '    branches: [ main ]', '  workflow_dispatch:', '', 'jobs:', '  build:', '    runs-on: ubuntu-latest', '    steps:', '      - name: Checkout kode', '        uses: actions/checkout@v4', '', '      - name: Siapkan Node.js', '        uses: actions/setup-node@v4', '        with:', '          node-version: 20', '', '      - name: Siapkan Java', '        uses: actions/setup-java@v4', '        with:', '          distribution: temurin', '          java-version: 17', '', '      - name: Install dependensi', '        run: npm install', '', '      - name: Siapkan folder www', '        run: |', '          mkdir -p www', '          cp index.html www/index.html', '          if [ -d assets ]; then cp -r assets www/assets; fi', '          if [ -f sw.js ]; then cp sw.js www/sw.js; fi', '          ls -la www', '          test -f www/index.html', '', '      - name: Tambah platform Android', '        run: npx cap add android', '', '      - name: Siapkan folder www sebelum sync', '        run: |', '          mkdir -p www', '          cp index.html www/index.html', '          if [ -d assets ]; then cp -r assets www/assets; fi', '          if [ -f sw.js ]; then cp sw.js www/sw.js; fi', '          ls -la www', '          test -f www/index.html', '          echo "Folder www siap untuk sync:"', '          ls -lh www/index.html', '', '      - name: Sync web ke Android', '        run: npx cap sync android', '', '      - name: Build APK debug', '        working-directory: android', '        run: ./gradlew assembleDebug', '', '      - name: Upload APK', '        uses: actions/upload-artifact@v4', '        with:', '          name: app-debug', '          path: android/app/build/outputs/apk/debug/app-debug.apk'].join('\n');
+var FILE_README = ['# Catatan Keuangan — Versi Statis untuk APK', '', 'Aplikasi pencatatan keuangan (pemasukan, pengeluaran, tabungan, wish list, anggaran).', 'Data tersimpan lokal di perangkat (localStorage). Dibuat oleh Aditia Hermawan.', '', '## Cara build APK lewat GitHub (dari HP)', '', '1. Buat repository baru di github.com, upload file di folder UTAMA repo: index.html, package.json, capacitor.config.json', '   (jangan taruh file-file itu di dalam .github/workflows/ — folder itu khusus untuk build-apk.yml saja)', '2. Buat file .github/workflows/build-apk.yml (isinya ada di halaman Panduan APK aplikasi ini)', '3. Buka tab Actions, tunggu build selesai', '4. Download artifact "app-debug", ekstrak, lalu install app-debug.apk di HP', '', 'Catatan webDir: capacitor.config.json memakai webDir www (bukan titik).', 'Nilai titik ditolak Capacitor dan membuat langkah copy/update Android', 'gagal dengan error ENOENT capacitor.plugins.json.', 'Anda TIDAK perlu membuat folder www sendiri: workflow build-apk.yml membuat', 'folder www otomatis dan menyalin index.html (+ folder assets bila ada) ke dalamnya', 'di DUA tempat: sebelum npx cap add android DAN sebelum npx cap sync android', '(langkah "Siapkan folder www sebelum sync"). Tanpa langkah kedua, sync gagal', 'dengan error: Could not find the web assets directory: ./www', '', 'APK hasil build ini adalah APK debug untuk pemakaian sendiri.'].join('\n');
+var FILE_MANIFEST = "{\"background_color\":\"#f4f6f5\",\"categories\":[\"finance\",\"productivity\"],\"description\":\"Aplikasi pencatatan keuangan pribadi: pemasukan, pengeluaran, tabungan, wish list, dan anggaran bulanan. Dibuat oleh Aditia Hermawan.\",\"dir\":\"ltr\",\"display\":\"standalone\",\"icons\":[{\"purpose\":\"any\",\"sizes\":\"192x192\",\"src\":\"icon-192.png\",\"type\":\"image/png\"},{\"purpose\":\"any\",\"sizes\":\"512x512\",\"src\":\"icon-512.png\",\"type\":\"image/png\"},{\"purpose\":\"maskable\",\"sizes\":\"192x192\",\"src\":\"icon-maskable-192.png\",\"type\":\"image/png\"},{\"purpose\":\"maskable\",\"sizes\":\"512x512\",\"src\":\"icon-maskable-512.png\",\"type\":\"image/png\"}],\"id\":\"../index.html\",\"lang\":\"id\",\"name\":\"Catatan Keuangan\",\"orientation\":\"portrait\",\"scope\":\"../\",\"short_name\":\"Catatan Keuangan\",\"shortcuts\":[{\"name\":\"Tambah Transaksi\",\"short_name\":\"Transaksi\",\"url\":\"../index.html\"},{\"name\":\"Tabungan\",\"short_name\":\"Tabungan\",\"url\":\"../index.html\"}],\"start_url\":\"../index.html\",\"theme_color\":\"#0f766e\"}";
+var FILE_SW = "/* Service Worker \u2014 Catatan Keuangan (PWA)\n   File ini tinggal di folder assets/. Saat aplikasi di-host sendiri\n   (mis. GitHub Pages untuk PWABuilder), salin file ini juga ke folder\n   utama di samping index.html dengan nama sw.js \u2014 service worker harus\n   berada di folder utama agar bisa mengontrol halaman index.html. */\nvar CACHE_NAME = 'catatan-keuangan-v1';\n\nfunction appRoot() {\n  var scope = self.registration.scope; // URL folder yang dikontrol SW ini\n  if (scope.slice(-8) === '/assets/') return scope.slice(0, scope.length - 7);\n  return scope;\n}\n\nself.addEventListener('install', function (event) {\n  var root = appRoot();\n  var core = [\n    root,\n    root + 'index.html',\n    root + 'assets/manifest.webmanifest',\n    root + 'assets/icon-192.png',\n    root + 'assets/icon-512.png',\n    root + 'assets/icon-maskable-512.png',\n    root + 'assets/apple-touch-icon.png'\n  ];\n  event.waitUntil(\n    caches.open(CACHE_NAME).then(function (cache) {\n      // Tambah satu per satu: satu file gagal tidak menggagalkan install.\n      var jobs = [];\n      for (var i = 0; i < core.length; i++) {\n        jobs.push(cache.add(core[i]).catch(function () {}));\n      }\n      return Promise.all(jobs);\n    }).then(function () { return self.skipWaiting(); })\n  );\n});\n\nself.addEventListener('activate', function (event) {\n  event.waitUntil(\n    caches.keys().then(function (keys) {\n      var jobs = [];\n      for (var i = 0; i < keys.length; i++) {\n        if (keys[i] !== CACHE_NAME) jobs.push(caches.delete(keys[i]));\n      }\n      return Promise.all(jobs);\n    }).then(function () { return self.clients.claim(); })\n  );\n});\n\nself.addEventListener('fetch', function (event) {\n  var req = event.request;\n  if (req.method !== 'GET') return;\n  // Navigasi halaman: utamakan jaringan (data/versi terbaru), fallback cache saat offline.\n  if (req.mode === 'navigate') {\n    event.respondWith(\n      fetch(req).then(function (res) {\n        var copy = res.clone();\n        caches.open(CACHE_NAME).then(function (cache) { cache.put(req, copy); });\n        return res;\n      }).catch(function () {\n        return caches.match(req).then(function (hit) {\n          return hit || caches.match(appRoot() + 'index.html');\n        });\n      })\n    );\n    return;\n  }\n  // Aset lain: utamakan cache, perbarui di latar belakang.\n  event.respondWith(\n    caches.match(req).then(function (hit) {\n      var network = fetch(req).then(function (res) {\n        if (res && res.status === 200) {\n          var copy = res.clone();\n          caches.open(CACHE_NAME).then(function (cache) { cache.put(req, copy); });\n        }\n        return res;\n      }).catch(function () { return hit; });\n      return hit || network;\n    })\n  );\n});\n";
+function downloadText(filename, text, mime) {
+  try {
+    var blob = new Blob([text], {
+      type: mime || 'text/plain;charset=utf-8'
+    });
+    var url = window.URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    __tunnel.setUrlProp(a, "href", url);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () {
+      window.URL.revokeObjectURL(url);
+    }, 1500);
+  } catch (e) {
+    toast('Download tidak didukung di browser ini');
+  }
+}
+var deferredInstallPrompt = null;
+function setPwaStatus(text) {
+  var a = $('pwaStatus');
+  if (a) a.textContent = text;
+  var b = $('pwaStatus2');
+  if (b) b.textContent = text;
+}
+function updateInstallUI() {
+  var standalone = false;
+  try {
+    standalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  } catch (e) {}
+  var card = $('installCard');
+  if (standalone) {
+    if (card) __tunnel.setStyle(card, "display", 'none');
+    setPwaStatus('Aplikasi sudah terpasang dan berjalan sebagai aplikasi (mode standalone) di perangkat ini.');
+    return;
+  }
+  if (card) __tunnel.setStyle(card, "display", '');
+  var hint = $('installHint');
+  if (hint) hint.textContent = deferredInstallPrompt ? 'Ketuk tombol di atas, lalu pilih Install pada jendela yang muncul.' : 'Kalau jendela install tidak muncul, buka menu Chrome (titik tiga) lalu pilih "Tambahkan ke Layar Utama" / "Install aplikasi".';
+}
+function registerServiceWorker() {
+  if (!('serviceWorker' in navigator)) {
+    setPwaStatus('Browser ini tidak mendukung service worker, jadi mode offline PWA tidak aktif. Gunakan Chrome terbaru untuk memasang aplikasi.');
+    return;
+  }
+  function regAssets() {
+    return navigator.serviceWorker.register('assets/sw.js').then(function () {
+      setPwaStatus('Service worker aktif dari folder assets di halaman ini. Untuk PWABuilder, host file-file PWA sesuai Panduan PWA & APK agar sw.js berada di folder utama.');
+    }).catch(function () {
+      setPwaStatus('Service worker belum bisa didaftarkan di alamat ini. Daftarkan setelah aplikasi di-host publik (lihat Panduan PWA & APK).');
+    });
+  }
+  function regRoot() {
+    return navigator.serviceWorker.register('sw.js').then(function () {
+      setPwaStatus('Service worker aktif (sw.js di folder utama): aplikasi siap dibuka offline dan lolos pemeriksaan PWABuilder.');
+    }).catch(function () {
+      return regAssets();
+    });
+  }
+  var onMuseHost = false;
+  try {
+    onMuseHost = window.location.pathname.indexOf('/spaces/') >= 0;
+  } catch (e) {}
+  if (window.fetch && !onMuseHost) {
+    __tunnel.fetch('sw.js').then(function (res) {
+      var ct = res && res.headers && res.headers.get ? res.headers.get('content-type') || '' : '';
+      if (res && res.ok && ct.indexOf('html') < 0) return regRoot();
+      return regAssets();
+    }).catch(function () {
+      return regAssets();
+    });
+  } else {
+    regAssets();
+  }
+}
+function initPWA() {
+  window.addEventListener('beforeinstallprompt', function (ev) {
+    ev.preventDefault();
+    deferredInstallPrompt = ev;
+    updateInstallUI();
+  });
+  window.addEventListener('appinstalled', function () {
+    deferredInstallPrompt = null;
+    updateInstallUI();
+    toast('Aplikasi terpasang di layar utama');
+  });
+  function doInstall() {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt['prompt']();
+      deferredInstallPrompt.userChoice.then(function () {
+        deferredInstallPrompt = null;
+        updateInstallUI();
+      });
+    } else {
+      toast('Buka menu Chrome (titik tiga), lalu pilih "Tambahkan ke Layar Utama"');
+    }
+  }
+  var b1 = $('btnInstall');
+  if (b1) b1.onclick = doInstall;
+  var b2 = $('btnInstall2');
+  if (b2) b2.onclick = doInstall;
+  updateInstallUI();
+  registerServiceWorker();
+}
+function renderAll() {
+  renderHome();
+  renderTxList();
+  renderSavings();
+  renderWish();
+  renderBudgets();
+}
+function init() {
+  buildNav();
+  $('txDate').value = todayStr();
+  $('bgMonth').value = monthStr(new Date());
+  fillCategorySelect($('txCategory'), 'expense', false);
+  fillCategorySelect($('bgCategory'), 'expense', false);
+  var allCats = EXPENSE_CATS.concat(INCOME_CATS);
+  var seen = {},
+    fc = '<option value="">Semua kategori</option>';
+  for (var i = 0; i < allCats.length; i++) {
+    if (!seen[allCats[i]]) {
+      seen[allCats[i]] = 1;
+      fc += '<option value="' + esc(allCats[i]) + '">' + esc(allCats[i]) + '</option>';
+    }
+  }
+  __tunnel.setInnerHTML($('txFilterCat'), fc, "innerHTML");
+  $('txType').onchange = function () {
+    fillCategorySelect($('txCategory'), this.value, false);
+  };
+  $('txSearch').oninput = renderTxList;
+  $('txFilterType').onchange = renderTxList;
+  $('txFilterCat').onchange = renderTxList;
+  $('btnQuickAdd').onclick = function () {
+    showView('tx');
+  };
+  var fab = $('btnFab');
+  if (fab) fab.onclick = function () {
+    showView('tx');
+  };
+  $('txForm').onsubmit = function (ev) {
+    ev.preventDefault();
+    var amt = Number($('txAmount').value) || 0;
+    if (amt <= 0) {
+      toast('Jumlah harus lebih dari 0');
+      return;
+    }
+    var id = $('txId').value;
+    if (id) {
+      var t = findById(state.transactions, id);
+      if (t) {
+        t.type = $('txType').value;
+        t.amount = amt;
+        t.category = $('txCategory').value;
+        t.date = $('txDate').value;
+        t.note = $('txNote').value;
+      }
+      toast('Transaksi diperbarui');
+    } else {
+      state.transactions.push({
+        id: uid(),
+        type: $('txType').value,
+        amount: amt,
+        category: $('txCategory').value,
+        date: $('txDate').value,
+        note: $('txNote').value
+      });
+      toast('Transaksi ditambahkan');
+    }
+    saveState();
+    resetTxForm();
+    renderAll();
+  };
+  $('txCancelEdit').onclick = resetTxForm;
+  $('svForm').onsubmit = function (ev) {
+    ev.preventDefault();
+    var id = $('svId').value;
+    var data = {
+      name: $('svName').value,
+      target: Number($('svTarget').value) || 0,
+      current: Number($('svStart').value) || 0,
+      deadline: $('svDeadline').value,
+      color: $('svColor').value
+    };
+    if (id) {
+      var s = findById(state.savings, id);
+      if (s) {
+        s.name = data.name;
+        s.target = data.target;
+        s.current = data.current;
+        s.deadline = data.deadline;
+        s.color = data.color;
+      }
+      toast('Target tabungan diperbarui');
+    } else {
+      data.id = uid();
+      state.savings.push(data);
+      toast('Target tabungan dibuat');
+    }
+    saveState();
+    resetSvForm();
+    renderAll();
+  };
+  $('svCancelEdit').onclick = resetSvForm;
+  $('wlForm').onsubmit = function (ev) {
+    ev.preventDefault();
+    var id = $('wlId').value;
+    var data = {
+      name: $('wlName').value,
+      price: Number($('wlPrice').value) || 0,
+      saved: Number($('wlSaved').value) || 0,
+      priority: $('wlPriority').value,
+      link: $('wlLink').value
+    };
+    if (id) {
+      var w = findById(state.wishlist, id);
+      if (w) {
+        w.name = data.name;
+        w.price = data.price;
+        w.saved = data.saved;
+        w.priority = data.priority;
+        w.link = data.link;
+      }
+      toast('Wish list diperbarui');
+    } else {
+      data.id = uid();
+      state.wishlist.push(data);
+      toast('Wish list ditambahkan');
+    }
+    saveState();
+    resetWlForm();
+    renderAll();
+  };
+  $('wlCancelEdit').onclick = resetWlForm;
+  $('bgForm').onsubmit = function (ev) {
+    ev.preventDefault();
+    var id = $('bgId').value;
+    var data = {
+      month: $('bgMonth').value,
+      category: $('bgCategory').value,
+      limit: Number($('bgLimit').value) || 0
+    };
+    if (id) {
+      var b = findById(state.budgets, id);
+      if (b) {
+        b.month = data.month;
+        b.category = data.category;
+        b.limit = data.limit;
+      }
+      toast('Anggaran diperbarui');
+    } else {
+      data.id = uid();
+      state.budgets.push(data);
+      toast('Anggaran dibuat');
+    }
+    saveState();
+    resetBgForm();
+    renderAll();
+  };
+  $('bgCancelEdit').onclick = resetBgForm;
+  $('btnExport').onclick = function () {
+    downloadText('backup-keuangan.json', JSON.stringify(state, null, 2), 'application/json;charset=utf-8');
+    toast('File backup diunduh');
+  };
+  $('importFile').onchange = function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var s = JSON.parse(reader.result);
+        if (!s || typeof s !== 'object' || !s.transactions || !s.savings || !s.wishlist || !s.budgets) throw new Error('format');
+        state = s;
+        saveState();
+        renderAll();
+        toast('Data berhasil di-import');
+      } catch (e) {
+        toast('File tidak valid, import dibatalkan');
+      }
+    };
+    reader.readAsText(f);
+    this.value = '';
+  };
+  $('btnReset').onclick = function () {
+    askConfirm('Reset semua data?', 'Seluruh transaksi, tabungan, wish list, dan anggaran akan dihapus permanen dari perangkat ini. Tindakan ini tidak bisa dibatalkan.', function () {
+      state = emptyState();
+      saveState();
+      resetTxForm();
+      resetSvForm();
+      resetWlForm();
+      resetBgForm();
+      renderAll();
+      toast('Semua data telah dihapus');
+    });
+  };
+  $('modalCancel').onclick = closeModal;
+  $('modalOk').onclick = function () {
+    var cb = confirmCb;
+    closeModal();
+    if (cb) cb();
+  };
+  $('modalBg').onclick = function (ev) {
+    if (ev.target === this) closeModal();
+  };
+  if ($('codeManifest')) $('codeManifest').textContent = FILE_MANIFEST;
+  if ($('codeSw')) $('codeSw').textContent = FILE_SW;
+  $('codePackage').textContent = FILE_PACKAGE;
+  $('codeCapacitor').textContent = FILE_CAPACITOR;
+  $('codeWorkflow').textContent = FILE_WORKFLOW;
+  var dlBtns = document.querySelectorAll('[data-dl]');
+  for (var k = 0; k < dlBtns.length; k++) {
+    dlBtns[k].onclick = function (kind) {
+      return function () {
+        if (kind === 'index') {
+          var html = '<!doctype html>\n' + document.documentElement.outerHTML;
+          downloadText('index.html', html, 'text/html;charset=utf-8');
+        } else if (kind === 'sw') downloadText('sw.js', FILE_SW, 'text/javascript;charset=utf-8');else if (kind === 'manifest') downloadText('manifest.webmanifest', FILE_MANIFEST, 'application/manifest+json;charset=utf-8');else if (kind === 'package') downloadText('package.json', FILE_PACKAGE, 'application/json;charset=utf-8');else if (kind === 'capacitor') downloadText('capacitor.config.json', FILE_CAPACITOR, 'application/json;charset=utf-8');else if (kind === 'workflow') downloadText('build-apk.yml', FILE_WORKFLOW);else if (kind === 'readme') downloadText('README.md', FILE_README);
+        toast('File diunduh');
+      };
+    }(dlBtns[k].getAttribute('data-dl'));
+  }
+  initPWA();
+  if (!storageOK) toast('Penyimpanan lokal tidak tersedia, data hanya tersimpan selama halaman dibuka');
+  document.documentElement.className += ' js-ok';
+  showView('home');
+}
+var splashHidden = false;
+function hideSplash() {
+  if (splashHidden) return;
+  splashHidden = true;
+  var sp = $('splash');
+  if (sp) __tunnel.setStyle(sp, "display", 'none');
+  var app = $('app');
+  if (app) __tunnel.setStyle(app, "display", 'block');
+}
+var splashEl = $('splash');
+if (splashEl) splashEl.onclick = hideSplash;
+try {
+  init();
+} catch (e) {}
+setTimeout(hideSplash, 5000);</script>
+
+
+</body></html>
