@@ -26,10 +26,14 @@ jobs:
       - name: Install dependensi
         run: npm install
 
-      - name: Siapkan folder www
+      - name: Siapkan folder www (versi APK bersih, tanpa menu web)
         run: |
           mkdir -p www
-          cp index.html www/index.html
+          awk '/WEB-ONLY:START/{skip=1} !skip{print} /WEB-ONLY:END/{skip=0}' index.html > www/index.html
+          sed -i "/id: 'apk'/d" www/index.html
+          if grep -q ">Pasang sebagai aplik""asi<" www/index.html; then echo "ERROR: kartu Pasang sebagai aplikasi masih ada di www"; exit 1; fi
+          if grep -q "Panduan PWA &am""p; APK" www/index.html; then echo "ERROR: menu Panduan masih ada di www"; exit 1; fi
+          if grep -q "<h2>Aplikasi (PWA)</h""2>" www/index.html; then echo "ERROR: kartu PWA di Pengaturan masih ada di www"; exit 1; fi
           if [ -d assets ]; then cp -r assets www/assets; fi
           if [ -f sw.js ]; then cp sw.js www/sw.js; fi
           ls -la www
@@ -38,15 +42,19 @@ jobs:
       - name: Tambah platform Android
         run: npx cap add android
 
-      - name: Siapkan folder www sebelum sync
+      - name: Siapkan folder www sebelum sync (versi APK bersih, tanpa menu web)
         run: |
           mkdir -p www
-          cp index.html www/index.html
+          awk '/WEB-ONLY:START/{skip=1} !skip{print} /WEB-ONLY:END/{skip=0}' index.html > www/index.html
+          sed -i "/id: 'apk'/d" www/index.html
+          if grep -q ">Pasang sebagai aplik""asi<" www/index.html; then echo "ERROR: kartu Pasang sebagai aplikasi masih ada di www"; exit 1; fi
+          if grep -q "Panduan PWA &am""p; APK" www/index.html; then echo "ERROR: menu Panduan masih ada di www"; exit 1; fi
+          if grep -q "<h2>Aplikasi (PWA)</h""2>" www/index.html; then echo "ERROR: kartu PWA di Pengaturan masih ada di www"; exit 1; fi
           if [ -d assets ]; then cp -r assets www/assets; fi
           if [ -f sw.js ]; then cp sw.js www/sw.js; fi
           ls -la www
           test -f www/index.html
-          echo "Folder www siap untuk sync:"
+          echo "Folder www bersih siap untuk sync:"
           ls -lh www/index.html
 
       - name: Sync web ke Android
